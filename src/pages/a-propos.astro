@@ -4,12 +4,16 @@ import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import { SITE } from '../lib/site';
 import { positioning } from '../lib/positioning';
-import { careerYears, jobs } from '../lib/experience';
+import { careerStartYear, jobs } from '../lib/experience';
 
 const skillGroups = [
 	{
 		label: 'Développement',
-		items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vue.js', 'TailwindCSS', 'Node.js', 'NestJS', 'Laravel', 'PHP', 'REST API', 'GraphQL', 'Rust', 'Tauri', 'Applications desktop', 'Go', 'Java 21', 'Spring Boot', 'Quarkus', 'Angular', 'Migration de legacy'],
+		items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vue.js', 'TailwindCSS', 'Node.js', 'NestJS', 'Laravel', 'PHP', 'REST API', 'GraphQL', 'Rust', 'Tauri', 'Applications desktop', 'Go', 'Java 21', 'Spring Boot', 'Quarkus', 'Angular', 'OpenAPI', 'Migration de legacy'],
+	},
+	{
+		label: 'Sécurité applicative',
+		items: ['OAuth2 / OIDC / JWT', 'WebAuthn / FIDO2', 'Gestion des rôles et permissions', 'Gestion des secrets', 'OWASP Top 10', 'Revue de code et de sécurité', 'Durcissement Linux / Docker'],
 	},
 	{
 		label: 'Intelligence artificielle',
@@ -46,12 +50,12 @@ const schemas = [
 	breadcrumbs={[{ name: 'Parcours', path: '/a-propos/' }]}
 	schemas={schemas}
 	title="Parcours — Alexis Gallard"
-	description={`${careerYears} ans en développement Fullstack et IA appliquée : parcours, compétences et façon de travailler.`}
+	description={`Depuis ${careerStartYear} : développement full-stack, migration applicative, sécurité et IA appliquée. Parcours, compétences et façon de travailler.`}
 >
 	<PageHeader
 		eyebrow="Parcours"
-		title={`${careerYears} ans à construire, déployer, optimiser.`}
-		lede="Développeur full-stack, ingénieur IA freelance et fondateur de Biscuits IA. Je relie le produit, la sécurité et la transmission pour vous aider à construire des outils utiles."
+		title={`Depuis ${careerStartYear}, construire, déployer et optimiser.`}
+		lede="Développeur full-stack senior, lead consultant et fondateur de Biscuits IA. Je relie l’architecture, la sécurité et la transmission pour vous aider à construire des outils utiles."
 	/>
 
 	<Section label="À propos" title="Construire avec vous. Vous donner les moyens de continuer.">
@@ -80,7 +84,7 @@ const schemas = [
 
 					<div class="md:text-right">
 						<p class="label whitespace-nowrap text-text">{job.period}</p>
-						<p class="mt-1 text-xs text-muted">{job.duration}</p>
+						<p class="mt-1 text-xs text-muted" data-current-job-start={job.current ? job.start : undefined}>{job.duration}</p>
 						{job.current && (
 							<p class="pill mt-3 bg-accent text-accent-ink">En cours</p>
 						)}

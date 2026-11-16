@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import agenticOs from '../assets/projects/agentic-os.png';
+import cekarnaBanner from '../assets/projects/cekarna-banner.png';
 interface Props { slug: string; }
 const { slug } = Astro.props;
 ---
@@ -19,12 +20,14 @@ const { slug } = Astro.props;
 		</ol>
 		<span class="visual-note">Prototype · WebAuthn / FIDO2 · Go / Rust</span>
 	</div>
+) : slug === 'cekarna' ? (
+	<figure class="project-visual cekarna">
+		<Image src={cekarnaBanner} alt="Bannière Cekarna avec son logo coloré, son assistant et ses services autour de l’emploi et de la tech." widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 40vw" width={800} format="webp" loading="lazy" />
+	</figure>
 ) : (
-	<div class="project-visual coffee" aria-label="La Minute de Code, site vitrine d’une communauté tech.">
-		<span class="visual-label">La Minute de Code / Communauté tech</span>
-		<span class="coffee-icon" aria-hidden="true">☕</span>
-		<p class="visual-title">Du code, du café.<br />Et du lien.</p>
-		<span class="visual-note">Site vitrine · Astro</span>
+	<div class="project-visual other" aria-label="Présentation du projet">
+		<span class="visual-label">Projet web &amp; IA</span>
+		<p class="visual-title">Un besoin concret.<br />Une réponse construite.</p>
 	</div>
 )}
 
@@ -42,7 +45,8 @@ const { slug } = Astro.props;
 .agentic { background: #09151b; }
 .agentic img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .agentic figcaption { position: absolute; inset: auto 0 0; padding: 12px 16px; background: #09151bf5; color: #d5e9e5; font-size: 10px; }
-.coffee { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 26px; background: #ede2d1; color: #392a20; }
-.coffee-icon { font-size: 45px; line-height: 1; }
-@media (max-width: 400px) { .zero, .coffee { padding: 20px; } }
+.cekarna { display: grid; place-items: center; background: #05051d; }
+.cekarna img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.other { display: flex; flex-direction: column; justify-content: space-between; padding: 26px; background: #dde4df; color: #23392f; }
+@media (max-width: 400px) { .zero { padding: 20px; } }
 </style>

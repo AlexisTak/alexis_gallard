@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../lib/site';
-import { careerStartYear, careerYears } from '../lib/experience';
+import { careerStartYear } from '../lib/experience';
 import { positioning } from '../lib/positioning';
 import ProjectVisual from '../components/ProjectVisual.astro';
 
@@ -12,7 +12,7 @@ const projects = (await getCollection('projects'))
 	.sort((a, b) => a.data.order - b.data.order);
 
 const faq = [
- { question: 'Pour quels besoins pouvez-vous intervenir ?', answer: 'Je vous accompagne pour créer ou faire évoluer une application web, intégrer un assistant sur vos documents, automatiser un processus avec des agents IA ou revoir une architecture. Nous commençons par le besoin métier et les contraintes de votre équipe.' },
+ { question: 'Pour quels besoins pouvez-vous intervenir ?', answer: 'Je peux vous accompagner sur une application métier, une migration de système existant, une revue de sécurité applicative ou un projet d’IA appliquée. Nous commençons par le besoin métier, l’existant et les contraintes de votre équipe.' },
  { question: 'Faut-il déjà avoir un cahier des charges ?', answer: 'Non. Un problème concret, un processus qui vous fait perdre du temps ou une idée à valider suffisent pour engager la discussion. Nous précisons ensuite le périmètre, les livrables et les critères qui permettront de décider de la suite.' },
  { question: 'Mes données doivent-elles passer par un service externe ?', answer: 'Cela dépend de la solution retenue. Je peux étudier des modèles ouverts et un hébergement dans votre environnement. Nous comparons confidentialité, qualité, coût et maintenance avant de choisir.' },
  { question: 'Comment se déroule une mission freelance ?', answer: 'Nous définissons le périmètre, les responsabilités et les modalités de collaboration dans une proposition adaptée. Le travail avance par étapes vérifiables, avec des points de suivi, de la documentation et un transfert de connaissances selon les livrables convenus.' },
@@ -32,18 +32,19 @@ const schemas = [
 ];
 
 ---
-<Layout schemas={schemas} title="Alexis Gallard — Freelance IA & full-stack en France" description="Freelance IA et full-stack pour vos projets partout en France. Applications web, agents et RAG, avec sécurité et maîtrise de vos données.">
+<Layout schemas={schemas} title="Alexis Gallard — Développeur full-stack senior, sécurité et IA" description="Développement et migration d’applications métier, sécurité applicative et IA appliquée. Étudions votre mission freelance, partout en France à distance.">
 <div class="redesign">
-<nav class="panel section-nav" aria-label="Sections de l’accueil"><a href="#pourquoi">Pourquoi moi</a><a href="#cas">Projets</a><a href="#offres">Accompagnements</a><a href="#methode">Méthode</a><a href="#contact">Votre projet ↗</a></nav>
+<nav class="panel section-nav" aria-label="Sections de l’accueil"><a href="#experience">Expérience</a><a href="#cas">Projets</a><a href="#offres">Missions</a><a href="#methode">Méthode</a><a href="#contact">Votre projet ↗</a></nav>
 <section id="accueil" class="panel section hero">
  <div>
-  <span class="eyebrow"><span class="dot"></span>Freelance · Full-stack · IA · Sécurité</span>
+  <span class="eyebrow"><span class="dot"></span>Votre renfort technique, du cadrage à la livraison</span>
   <h1>{positioning.headingParts[0]} <em>{positioning.headingParts[1]}</em> {positioning.headingParts[2]}</h1>
   <p class="lede">{positioning.subtitle}</p>
-  <div class="hero-actions"><a class="btn primary" href="#contact">Parlons de votre besoin ↗</a><a class="btn secondary" href="#cas">Découvrir mes projets ↓</a></div>
-  <div class="hero-foot">{careerYears} ans d’expérience · Depuis {careerStartYear}<br />Partout en France · À distance</div>
+  <div class="hero-actions"><a class="btn primary" href="#contact">Proposer une mission ↗</a><a class="btn secondary" href="#experience">Voir mon expérience ↓</a><a class="cv-link" href="/cv-alexis-gallard.pdf" download>CV · PDF ↓</a></div>
+  <div class="hero-foot">Depuis {careerStartYear} · Applications métier, migrations et IA appliquée<br />Un périmètre clair. Des livrables vérifiables.</div>
  </div>
 <div class="visual" aria-label="Du besoin à un outil utilisable"><div class="visual-top"><span>Approche d'ingénierie</span><span class="live">Pilotage mesurable</span></div><div class="stack"><div class="step"><span class="num">01</span><b>Besoin métier</b><small>Valeur</small></div><div class="step"><span class="num">02</span><b>Web · IA · Sécurité</b><small>Maîtrise</small></div><div class="step"><span class="num">03</span><b>Production & évaluation</b><small>Fiabilité</small></div></div><div class="flow-label"><strong>Un besoin clair. Des étapes vérifiables.</strong><br>Qualité des réponses · Sécurité · Coût · Latence · Exploitation<div class="bar"><i></i><i></i><i></i></div></div></div>
+
       </section>
 <section class="panel section" id="pourquoi">
  <div class="sec-top"><div><div class="kicker">Pourquoi travailler avec moi</div><h2>Une vision d’ensemble.<br />Un travail que vous pouvez reprendre.</h2></div><p>Vous cherchez quelqu’un qui comprend votre besoin, fait les choix techniques et vous aide à en garder la maîtrise.</p></div>
@@ -51,8 +52,16 @@ const schemas = [
   <article class="issue"><span class="i">0{i + 1}</span><h3>{reason.title}</h3><p>{reason.text}</p><a class="proof-link" href={reason.href}>{reason.proof} ↗</a></article>
  ))}</div>
 </section>
+<section class="panel section" id="experience">
+ <div class="sec-top"><div><div class="kicker">Expérience en mission</div><h2>Moderniser un existant.<br />Vérifier chaque étape.</h2></div><p>Une mission récente dans les télécoms illustre mon travail sur des applications métier qui doivent évoluer sans perdre leurs fonctions.</p></div>
+ <div class="issues">
+  <article class="issue"><span class="i">01</span><h3>Comprendre le legacy</h3><p>Analyse d’une application C#/.NET et de ses règles métier avant de définir la cible technique.</p></article>
+  <article class="issue"><span class="i">02</span><h3>Reconstruire avec méthode</h3><p>Développement full-stack en Java 21, Quarkus et Angular, avec un contrat d’API explicite.</p></article>
+  <article class="issue"><span class="i">03</span><h3>Contrôler la migration</h3><p>Comparaison avec l’existant, tests d’intégration et de sécurité, livraison progressive par modules.</p><a class="proof-link" href="/a-propos/">Voir mon parcours ↗</a></article>
+ </div>
+</section>
 <section class="panel section" id="cas">
- <div class="sec-top"><div><div class="kicker">Projets sélectionnés</div><h2>Des besoins concrets.<br />Des choix techniques expliqués.</h2></div><p>Un site livré, deux prototypes en cours : voici comment j’aborde la clarté d’un produit, le contrôle des agents et la sécurité des accès.</p></div>
+ <div class="sec-top"><div><div class="kicker">Projets sélectionnés</div><h2>Des besoins concrets.<br />Des choix techniques expliqués.</h2></div><p>Trois projets en cours : une plateforme emploi, le contrôle des agents IA et la sécurité des accès. Voici leurs problèmes et les choix techniques associés.</p></div>
  <div class="case-grid">{projects.map(project => (
   <article class="case">
    <ProjectVisual slug={project.id} />
@@ -62,11 +71,11 @@ const schemas = [
  <a class="btn secondary project-more" href="/projets/">Voir tous mes projets ↗</a>
 </section>
 <section class="panel section" id="offres">
- <div class="sec-top"><div><div class="kicker">Comment je peux vous aider</div><h2>Un point de départ adapté à votre besoin.</h2></div><p>Vous avez une idée à valider, un outil à construire ou une équipe à accompagner ? Nous cadrons une mission avec des livrables précis.</p></div>
+ <div class="sec-top"><div><div class="kicker">Missions freelance</div><h2>Un point de départ adapté à votre besoin.</h2></div><p>Vous avez une application à moderniser, un outil à construire ou une équipe à accompagner ? Nous cadrons une mission avec des livrables précis.</p></div>
  <div class="offers">
   <article class="offer"><span class="tag">01 · Décider</span><h3>Clarifier votre projet</h3><p>Vous avez un besoin, plusieurs pistes et des questions techniques. Je vous aide à choisir une prochaine étape réaliste avant d’engager le développement.</p><ul><li>Analyse de l’existant et des contraintes</li><li>Options techniques et compromis expliqués</li><li>Risques, priorités et feuille de route</li></ul><a class="link" href="#contact">Cadrons votre besoin ↗</a></article>
   <article class="offer featured"><span class="tag">02 · Construire</span><h3>Développer un outil utile</h3><p>Application web, assistant documentaire ou automatisation : je relie l’interface, les données et les services pour répondre à un usage précis.</p><ul><li>Développement full-stack et intégrations</li><li>RAG ou agents IA quand ils sont pertinents</li><li>Validation sur vos cas d’usage</li></ul><a class="link" href="#contact">Parlons de votre outil ↗</a></article>
-  <article class="offer"><span class="tag">03 · Faire durer</span><h3>Préparer la mise en production</h3><p>Votre prototype fonctionne. Il faut maintenant organiser les accès, le déploiement et le suivi, puis préparer sa reprise par votre équipe.</p><ul><li>Revue d’architecture et sécurité des accès</li><li>Tests, déploiement et observabilité</li><li>Documentation et transfert de connaissances</li></ul><a class="link" href="#contact">Préparons la suite ↗</a></article>
+  <article class="offer"><span class="tag">03 · Moderniser</span><h3>Faire évoluer sans rupture</h3><p>Votre application existante doit changer de technologie ou gagner en sécurité. Je vous aide à préparer la cible et à vérifier la migration étape par étape.</p><ul><li>Analyse du legacy et architecture cible</li><li>Tests de parité et sécurité applicative</li><li>Déploiement, documentation et transmission</li></ul><a class="link" href="#contact">Préparons la migration ↗</a></article>
  </div><p class="disclaimer">Sur devis, après définition du périmètre, des livrables et des modalités de collaboration.</p>
 </section>
 <section class="panel section" id="usages"><div class="sec-top"><div><div class="kicker">Applications concrètes</div><h2>Partir du cas d'usage. Choisir la technologie ensuite.</h2></div><p>Quelques exemples de missions à cadrer selon les données, les utilisateurs et le niveau de risque.</p></div><div class="usecases"><div class="tabs" role="tablist" aria-label="Exemples de cas d'usage"><button type="button" role="tab" aria-selected="true" data-case="knowledge">Recherche documentaire <span>↗</span></button><button type="button" role="tab" aria-selected="false" data-case="agents">Automatisation agentique <span>↗</span></button><button type="button" role="tab" aria-selected="false" data-case="private">LLM privé <span>↗</span></button></div><div class="scenario" id="scenario" role="tabpanel" tabindex="0" aria-live="polite"><small id="case-label">RAG · Bases documentaires</small><h3 id="case-title">Retrouver la bonne information, avec ses sources.</h3><p id="case-copy">Concevoir un moteur de recherche augmenté pour des équipes métiers : ingestion des documents, contrôle des accès, citations vérifiables et mesures de pertinence sur des questions réelles.</p><div class="outcome" id="case-outcome"><strong>Ce qu'on évalue :</strong> pertinence des réponses, traçabilité des sources, sécurité et coût par requête.</div></div></div></section>
@@ -964,5 +973,16 @@ if (tabs[0]) selectTab(tabs[0]);
 }
 
 
-</style>
 
+/* Ajustements de lisibilité dans l’identité d’origine. */
+.redesign .hero h1{letter-spacing:-.055em;line-height:1.09;text-wrap:balance}
+.redesign .lede{line-height:1.8}
+.redesign .btn{min-height:48px;line-height:1.5;white-space:normal}
+.redesign .hero-foot{display:block;line-height:1.9;letter-spacing:.04em}
+.redesign .issue p,.redesign .offer p,.redesign .case p{font-size:14px;line-height:1.75}
+.redesign .sec-top h2{letter-spacing:-.045em;line-height:1.18}
+.cv-link{align-self:center;padding:12px 4px;font:600 11px var(--mono);text-decoration:underline;text-underline-offset:5px}
+.redesign .case{transition:transform .2s,box-shadow .2s}
+.redesign .case:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1f273010}
+@media(prefers-reduced-motion:reduce){.redesign .case,.redesign .btn{transition:none}.redesign .case:hover,.redesign .btn:hover{transform:none}}
+</style>

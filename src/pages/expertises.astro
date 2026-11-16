@@ -6,6 +6,12 @@ import { SITE } from '../lib/site';
 
 const domains = [
 	{
+		title: 'Migration et modernisation applicative',
+		description:
+			"Faire évoluer une application métier demande de comprendre ses règles, de définir une architecture cible et de vérifier que les usages restent possibles. J'interviens de l'analyse du legacy au développement full-stack, avec contrats d'API, tests de parité et livraisons progressives.",
+		stack: ['Analyse du legacy', 'C#/.NET vers Java 21 / Quarkus', 'Angular', 'OpenAPI', 'SQL Server', 'Flyway', 'Tests de non-régression', 'Docker · CI/CD'],
+	},
+	{
 		title: 'Application web ou desktop',
 		description:
 			"Applications et outils métiers de bout en bout, du cadrage à la production. Le découpage se décide au cas par cas : un monolithe modulaire tient très bien tant qu'une seule équipe le fait vivre, des microservices se justifient quand les parties évoluent ou montent en charge séparément. En logiciel installé : Rust, avec Tauri quand l'interface web est un atout, ou une interface native quand il faut de la performance et aucune dépendance au navigateur.",
@@ -23,6 +29,12 @@ const domains = [
 			'PostgreSQL · MySQL · MongoDB · Redis',
 			"Tests unitaires et d'intégration",
 		],
+	},
+	{
+		title: 'Sécurité applicative et accès',
+		description:
+			"Revoir les accès et les points sensibles d'une application : authentification, autorisations, gestion des secrets, protection des données et durcissement de l'infrastructure. Le travail commence par une revue du contexte et débouche sur des recommandations et des corrections vérifiables.",
+		stack: ['Audit de code et d’architecture', 'OWASP Top 10', 'OAuth2 · OIDC · JWT', 'WebAuthn / FIDO2', 'Gestion des secrets', 'RLS PostgreSQL', 'Linux · Docker'],
 	},
 	{
 		title: 'IA appliquée et automatisation',
@@ -82,13 +94,13 @@ const schemas = [
 <Layout
 	breadcrumbs={[{ name: 'Expertises', path: '/expertises/' }]}
 	schemas={schemas}
-	title="Freelance IA & full-stack en France — Alexis Gallard"
-	description="Applications web et desktop (Rust, Tauri), IA appliquée et automatisation (RAG, agents), infrastructure et production."
+	title="Missions freelance en développement, sécurité et IA — Alexis Gallard"
+	description="Migration d’applications métier, développement web et desktop, sécurité applicative, IA appliquée et mise en production."
 >
 	<PageHeader
 		eyebrow="Expertises"
 		title="De votre besoin à un outil exploitable."
-		lede="Créer une application, automatiser un processus ou préparer un déploiement : je relie le développement, l’IA et l’infrastructure pour vous accompagner sur l’ensemble du projet."
+		lede="Moderniser une application, sécuriser ses accès, automatiser un processus ou préparer un déploiement : je relie le développement, l’IA et l’infrastructure selon votre besoin."
 	/>
 
 	<Section label="Domaines">
@@ -122,7 +134,7 @@ const schemas = [
  <ul class="mt-6 flex flex-col gap-4 text-accent-strong">
  <li><a class="underline" href="/projets/zero-secret/">Zero-Secret : accès temporaires et sécurité — prototype en cours</a></li>
  <li><a class="underline" href="/projets/agentic-os/">Agentic OS : orchestration et validation humaine — en cours</a></li>
- <li><a class="underline" href="/projets/la-minute-de-code/">La Minute de Code : site vitrine Astro réalisé</a></li>
+ <li><a class="underline" href="/projets/cekarna/">Cekarna : plateforme emploi et recrutement en cours</a></li>
  </ul>
  </Section>
  <Section label="Suite" title="Un besoin à transformer en outil ?" invert>

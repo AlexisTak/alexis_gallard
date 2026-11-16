@@ -1,13 +1,9 @@
 /**
  * Parcours professionnel, source unique.
  *
- * Ces dates alimentaient trois endroits écrits à la main : la frise de
- * `/a-propos`, la réponse « combien d'années d'expérience » de la FAQ d'accueil
- * — balisée en `FAQPage`, donc citable telle quelle par un moteur — et la
- * section Parcours de `llms.txt`. Elles avaient déjà divergé : la FAQ annonçait
- * neuf ans chez Emmaüs pour huit ans et trois mois réels, et quatre ans
- * d'indépendance pour trois ans et dix mois. Les durées sont désormais
- * calculées, elles ne peuvent plus mentir.
+ * Les dates alimentent la frise et le compteur d'expérience. Le compteur est
+ * aussi recalculé dans le navigateur : une compilation statique ne doit pas
+ * figer l'ancienneté jusqu'au prochain déploiement.
  */
 
 export interface Job {
@@ -32,24 +28,21 @@ export const EXPERIENCE: Job[] = [
 		start: '2026-09',
 		note: 'Conseil et pilotage technique chez les clients',
 		points: [
-			"Encadrement technique d'une équipe de développeurs : architecture cible, revues de code et d'architecture, priorisation avec le métier.",
-			"Migration d'une application métier Angular / Java, de la conception à la mise en production, avec assistance par LLM sur l'analyse du legacy, la conversion et la documentation.",
-			'Garant de la qualité, de la sécurité et de la continuité de service pendant la bascule.',
-			"Montée en compétences de l'équipe et acculturation à l'IA générative.",
+			"Conseil et pilotage technique auprès des clients : architecture logicielle, sécurité applicative et intégration de l'IA.",
+			"Cadrage des besoins, revues de code et d'architecture, accompagnement des équipes de développement.",
 		],
 	},
 	{
 		id: 'orange-muse',
-		role: 'Développeur Fullstack Java / Angular',
-		place: 'Orange — MUSE',
+		role: 'Développeur et architecte Fullstack Java / Angular',
+		place: 'Mission télécom via Randstad Digital',
 		start: '2026-09',
 		end: '2026-10',
-		note: 'Mission client via Randstad Digital · migration menée en solo',
+		note: 'Migration applicative menée en autonomie',
 		points: [
-			"Migration de MUSE, application de saisie et d'échange de segments de fibre optique, du legacy C#/.NET vers Java 21 / Quarkus et Angular.",
-			'Parité fonctionnelle et visuelle garantie par comparaison au golden master (JSON et pixel-perfect), tests d’intégration et de sécurité.',
-			'Développement piloté par agents IA (méthode BMAD, OpenCode) : découpage en epics et stories, tickets versionnés.',
-			'17 routes migrées et 3 epics construits en quelques jours ; conteneurisation Docker et CI/CD.',
+			"Migration d'une application métier C#/.NET vers Java 21, Quarkus et Angular, de l'analyse de l'existant à l'implémentation full-stack.",
+			"Contrôle de la parité fonctionnelle et visuelle par comparaison à l'existant, avec tests d'intégration et de sécurité.",
+			'Livraison progressive avec contrat OpenAPI, conteneurisation Docker et CI/CD.',
 		],
 	},
 	{
@@ -57,12 +50,13 @@ export const EXPERIENCE: Job[] = [
 		role: 'Développeur Fullstack Senior · AI Engineer',
 		place: 'Indépendant',
 		start: '2022-04',
-		end: '2026-02',
+		end: '2026-08',
+		note: 'Activité à temps plein à partir de février 2023',
 		points: [
 			"Architecture logicielle, analyse des besoins clients, conception d'API REST et développement Fullstack, avec tests unitaires et d'intégration.",
 			"Déploiement de solutions d'IA open source en entreprise, réduisant la dépendance et les coûts liés aux LLM propriétaires.",
 			'Agents IA et workflows automatisés ; hébergement et optimisation de modèles locaux selon les contraintes matérielles.',
-			"Audit et migration d'infrastructures IA ; revues de code et d'architecture.",
+			"Audits de code, d'architecture et de sécurité applicative : authentification, gestion des secrets et durcissement Linux / Docker.",
 		],
 	},
 	{
@@ -97,19 +91,18 @@ const short = (value: string) => value.split('-').reverse().join('/');
 const year = (value: string) => value.split('-')[0];
 
 /** Nombre de mois entre deux repères AAAA-MM ; la date du jour fait office de fin. */
-function monthsBetween(start: string, end?: string) {
+function monthsBetween(start: string, end?: string, today = new Date()) {
 	const [startYear, startMonth] = start.split('-').map(Number);
-	const now = new Date();
 	const [endYear, endMonth] = end
 		? end.split('-').map(Number)
-		: [now.getFullYear(), now.getMonth() + 1];
+		: [today.getFullYear(), today.getMonth() + 1];
 	return (endYear - startYear) * 12 + (endMonth - startMonth);
 }
 
 /** « 8 ans 3 mois » — ce qu'un recruteur cherche et que deux dates l'obligent
     sinon à calculer de tête. */
-export function formatDuration(start: string, end?: string) {
-	const total = Math.max(monthsBetween(start, end), 1);
+export function formatDuration(start: string, end?: string, today = new Date()) {
+	const total = Math.max(monthsBetween(start, end, today), 1);
 	const years = Math.floor(total / 12);
 	const months = total % 12;
 	const parts: string[] = [];
@@ -144,9 +137,13 @@ const debut = EXPERIENCE.reduce((plusAncien, job) => (job.start < plusAncien ? j
 /** Année du tout premier poste. */
 export const careerStartYear = year(debut);
 
-/** Ancienneté arrondie à l'année. Onze ans et onze mois s'annoncent douze,
-    pas onze : l'arrondi est plus juste que la troncature. */
-export const careerYears = Math.round(monthsBetween(debut) / 12);
+/** Années complètes depuis le premier poste, incrémentées chaque octobre. */
+export function careerYearsAt(today = new Date()) {
+	return Math.max(Math.floor(monthsBetween(debut, undefined, today) / 12), 0);
+}
+
+/** Valeur de repli générée à la compilation pour les visiteurs sans JavaScript. */
+export const careerYears = careerYearsAt();
 
 /** Retrouve un poste par son identifiant, pour les phrases qui en citent un. */
 export const jobById = (id: string) => {

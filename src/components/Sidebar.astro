@@ -13,8 +13,8 @@ const navItems = [
 ];
 
 const figures = [
-	{ value: String(careerYears), unit: 'ans', note: "d'expérience" },
-	{ value: '3', unit: 'domaines', note: 'web, IA, infra' },
+	{ value: String(careerYears), unit: 'ans', note: "d'expérience", dynamic: true },
+	{ value: '3', unit: 'domaines', note: 'web, IA, infra', dynamic: false },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -78,20 +78,20 @@ const isCurrent = (href: string) =>
 		</div>
 
 		<p class="hidden text-sm leading-relaxed text-muted lg:block">
-			Développeur freelance IA &amp; full-stack senior. Je construis vos outils web et IA,
-			du cadrage à la production, avec la sécurité de vos données et votre autonomie en tête.
+			Développeur full-stack senior et lead consultant. J’interviens sur vos applications métier,
+			vos migrations et vos projets IA, du cadrage à la production.
 		</p>
 
-		<p class="pill w-fit bg-accent text-accent-ink">
-			<span class="inline-block h-1.5 w-1.5 rounded-full bg-accent-ink"></span>
-			Freelance
+		<p class="pill w-fit max-w-full whitespace-normal leading-relaxed bg-accent text-accent-ink">
+			<span class="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent-ink"></span>
+			Missions freelance sur demande
 		</p>
 	</div>
 
 	<div class="hidden grid-cols-2 gap-4 lg:grid">
 		{figures.map((figure) => (
 			<div class="card flex flex-col justify-between p-5">
-				<p class="display text-4xl text-accent-strong">{figure.value}</p>
+				<p class="display text-4xl text-accent-strong" data-career-years={figure.dynamic ? '' : undefined}>{figure.value}</p>
 				<p class="mt-2 text-sm font-medium text-text">{figure.unit}</p>
 				<p class="text-xs text-muted">{figure.note}</p>
 			</div>
@@ -133,7 +133,7 @@ const isCurrent = (href: string) =>
 			href="/contact"
 			class="pill w-full justify-center bg-slate py-3 text-slate-ink transition-opacity hover:opacity-90"
 		>
-			Parlons de votre besoin
+			Proposer une mission
 		</a>
 	</div>
 </aside>

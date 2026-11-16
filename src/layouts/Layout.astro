@@ -140,7 +140,7 @@ const graph = {
 
 		{/* La colonne de contenu laisse la place a la carte de visite fixe. */}
 		<div class="flex min-h-screen flex-col lg:ml-[19rem]">
-			<main id="top" tabindex="-1" class="flex-1 p-4 lg:py-4 lg:pl-0 lg:pr-4">
+			<main id="top" tabindex="-1" class="min-w-0 flex-1 p-4 lg:py-4 lg:pl-0 lg:pr-4">
 				<slot />
 			</main>
 			<Footer />
@@ -149,9 +149,27 @@ const graph = {
 		<script>
 			import { initReveals } from '../scripts/motion';
 			import { initSmoothScroll } from '../scripts/smooth-scroll';
+			import { careerYearsAt, formatDuration } from '../lib/experience';
 
 			initSmoothScroll();
 			initReveals();
+
+			// Le site est statique : remettre les durées à jour chez chaque visiteur,
+			// y compris si la page reste ouverte lors d'un changement de mois.
+			const updateExperience = () => {
+				const today = new Date();
+				document.querySelectorAll<HTMLElement>('[data-career-years]').forEach((element) => {
+					element.textContent = String(careerYearsAt(today));
+				});
+				document.querySelectorAll<HTMLElement>('[data-current-job-start]').forEach((element) => {
+					element.textContent = formatDuration(element.dataset.currentJobStart ?? '', undefined, today);
+				});
+			};
+			updateExperience();
+			window.setInterval(updateExperience, 60 * 60 * 1000);
+			document.addEventListener('visibilitychange', () => {
+				if (!document.hidden) updateExperience();
+			});
 		</script>
 	</body>
 </html>

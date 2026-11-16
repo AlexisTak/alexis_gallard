@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { careerStartYear, careerYears, jobs } from '../lib/experience';
+import { careerStartYear, jobs } from '../lib/experience';
 import { SITE, SKILLS, stackSentence } from '../lib/site';
 
 /**
@@ -26,9 +26,9 @@ export async function GET() {
 
 - Nom : ${SITE.name}
 - Fonction : ${SITE.jobTitle}
-- Expérience : ${careerYears} ans, depuis ${careerStartYear}
+- Expérience : depuis ${careerStartYear}
 - Localisation : ${SITE.city}, ${SITE.region}, France
-- Disponibilité : missions partout en France, à distance
+- Missions freelance : à étudier selon le besoin, partout en France à distance
 - Contact : ${SITE.email}
 - LinkedIn : ${SITE.profiles[0]}
 - GitHub : ${SITE.profiles[1]}
@@ -61,7 +61,7 @@ ${projects
 ${jobs
 	.map(
 		(job) =>
-			`- ${job.period} (${job.duration}) — ${job.role}, ${job.place}${job.note ? ` — ${job.note}` : ''}`,
+			`- ${job.period}${job.current ? '' : ` (${job.duration})`} — ${job.role}, ${job.place}${job.note ? ` — ${job.note}` : ''}`,
 	)
 	.join('\n')}
 
