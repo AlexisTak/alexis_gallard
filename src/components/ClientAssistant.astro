@@ -1,0 +1,70 @@
+---
+import { SITE } from '../lib/site';
+import { RATES } from '../lib/rates';
+---
+
+<div class="assistant-shell">
+	<button id="assistant-toggle" class="assistant-toggle" type="button" aria-controls="assistant-panel" aria-expanded="false">Une question ? <span aria-hidden="true">✦</span></button>
+	<section id="assistant-panel" class="assistant-panel" aria-label="Assistant du portfolio" hidden>
+		<header><div><strong>Une question pour Alexis ?</strong><small>Réponses préparées · Aucun message enregistré</small></div><button id="assistant-close" type="button" aria-label="Fermer l’assistant">×</button></header>
+		<div id="assistant-messages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
+			<p class="assistant-message assistant-reply">Bonjour ! Je peux vous renseigner sur les missions, le parcours, les tarifs indicatifs et la façon de contacter Alexis.</p>
+		</div>
+		<div class="assistant-suggestions" aria-label="Questions fréquentes">
+			<button type="button" data-question="Quelles missions réalisez-vous ?">Missions</button>
+			<button type="button" data-question="Quels sont vos tarifs ?">Tarifs</button>
+			<button type="button" data-question="Pouvez-vous vous déplacer ?">Déplacements</button>
+			<button type="button" data-question="Travaillez-vous avec des ESN ?">ESN</button>
+			<button type="button" data-question="Pouvez-vous intégrer notre équipe ?">Équipe</button>
+			<button type="button" data-question="Comment protégez-vous nos données ?">Confidentialité</button>
+			<button type="button" data-question="Quels livrables fournissez-vous ?">Livrables</button>
+		</div>
+		<form id="assistant-form"><label class="sr-only" for="assistant-input">Votre question</label><input id="assistant-input" name="question" maxlength="300" autocomplete="off" placeholder="Posez votre question…" required /><button type="submit" aria-label="Envoyer la question">↗</button></form>
+		<p class="assistant-note">Pour un devis ou une disponibilité, <a href="/contact/">écrivez à Alexis</a>.</p>
+	</section>
+</div>
+
+<script define:vars={{ email: SITE.email, rates: RATES.map((rate) => `${rate.label} : ${rate.amount} € HT/jour`).join(' ; ') }}>
+	const toggle = document.getElementById('assistant-toggle');
+	const panel = document.getElementById('assistant-panel');
+	const close = document.getElementById('assistant-close');
+	const form = document.getElementById('assistant-form');
+	const input = document.getElementById('assistant-input');
+	const messages = document.getElementById('assistant-messages');
+	const normalize = (value) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+	const answer = (question) => {
+		const q = normalize(question);
+		if (/esn|sous.trait|intermediaire|portage|client final/.test(q)) return 'Alexis étudie les missions proposées par des ESN comme par les clients finaux. Le rôle, les interlocuteurs, le périmètre et les modalités contractuelles sont à préciser ensemble avant de commencer.';
+		if (/equipe|collabor|lead|pair|revue de code|code review|autonom/.test(q)) return 'Alexis peut intervenir en autonomie ou collaborer avec une équipe existante : cadrage technique, développement, revues de code et transmission. Le mode de travail et les responsabilités se définissent avec votre équipe.';
+		if (/confiden|rgpd|donnee|nda|heberg|souverain|propriet|code source/.test(q)) return 'Les contraintes de confidentialité, d’hébergement et d’accès sont abordées dès le cadrage. Alexis peut étudier des modèles ouverts et un hébergement dans votre environnement. Les engagements de confidentialité et la propriété des livrables sont précisés dans le contrat de mission.';
+		if (/livrable|document|transfert|maintenan|mise en production|garanti|support/.test(q)) return 'Selon la mission, les livrables peuvent comprendre du code testé, une documentation, des décisions d’architecture et un transfert à votre équipe. Le périmètre, la maintenance et les critères de validation sont fixés dans la proposition.';
+		if (/tarif|tjm|prix|budget|cout|journee|devis/.test(q)) return `Repères indicatifs selon l’expertise : ${rates}. Le montant final dépend du périmètre, de la durée et des contraintes. Un devis personnalisé se prépare après un échange.`;
+		if (/disponib|quand|delai|commenc|planning|combien de temps|duree/.test(q)) return 'La disponibilité, la durée estimée et la date de démarrage se confirment selon la mission. Décrivez votre besoin, vos contraintes et votre échéance pour obtenir une réponse adaptée.';
+		if (/distance|remote|presentiel|deplac|venir sur place|sur site|poitiers|localis|france/.test(q)) return 'Oui, Alexis peut se déplacer selon le contexte de la mission. Il travaille aussi à distance depuis Poitiers ; le lieu, la fréquence des déplacements et les modalités se définissent ensemble.';
+		if (/secur|cyber|audit|iam|authent|secret|owasp|acces/.test(q)) return 'Alexis intervient en cybersécurité applicative avec IA : revue de code et d’architecture, authentification, autorisations, gestion des secrets et sécurité des systèmes IA. Le périmètre exact se définit avec vous.';
+		if (/\bia\b|intelligence artificielle|llm|rag|agent|mistral|qwen|modele|llmops/.test(q)) return 'Alexis travaille en LLMOps : intégration, déploiement, évaluation et exploitation de LLM, RAG et agents dans des applications métier. Il examine les données, les coûts, la sécurité et les critères de réussite.';
+		if (/migration|legacy|java|angular|quarkus|architecture|fullstack|web|application|developp/.test(q)) return 'Alexis conçoit et fait évoluer des applications métier. Son parcours comprend une migration C#/.NET vers Java 21, Quarkus et Angular, avec contrôle de la parité fonctionnelle et tests.';
+		if (/projet|reference|realisation|cekarna|zero.secret|agentic/.test(q)) return 'Le portfolio présente notamment Cekarna, Zero-Secret et Agentic OS, avec le contexte, le rôle d’Alexis et l’état réel de chaque projet. Retrouvez les fiches dans la page Projets.';
+		if (/experien|parcours|cv|profil|malt|senior/.test(q)) return 'Alexis développe des applications depuis 2014. Son parcours réunit développement full-stack, architecture, sécurité applicative et IA. Le CV est téléchargeable depuis la colonne de navigation.';
+		if (/contact|email|telephone|appeler|joindre|mission|freelance/.test(q)) return `Pour proposer une mission, écrivez à ${email}. Indiquez le contexte, le résultat attendu et votre échéance si vous en avez une.`;
+		return 'Je n’ai pas de réponse fiable à cette question. Alexis pourra vous répondre directement : présentez votre besoin depuis la page Contact.';
+	};
+	const addMessage = (content, kind) => {
+		const message = document.createElement('p');
+		message.className = `assistant-message ${kind}`;
+		message.textContent = content;
+		messages?.append(message);
+		messages?.scrollTo({ top: messages.scrollHeight, behavior: 'smooth' });
+	};
+	const ask = (question) => { addMessage(question, 'assistant-question'); addMessage(answer(question), 'assistant-reply'); };
+	const setOpen = (open) => { panel.hidden = !open; toggle?.setAttribute('aria-expanded', String(open)); if (open) input?.focus(); else toggle?.focus(); };
+	toggle?.addEventListener('click', () => setOpen(panel.hidden));
+	close?.addEventListener('click', () => setOpen(false));
+	document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !panel.hidden) setOpen(false); });
+	form?.addEventListener('submit', (event) => { event.preventDefault(); const question = input.value.trim(); if (!question) return; ask(question); input.value = ''; });
+	document.querySelectorAll('[data-question]').forEach((button) => button.addEventListener('click', () => ask(button.dataset.question ?? '')));
+</script>
+
+<style>
+.assistant-shell{position:fixed;right:20px;bottom:20px;z-index:80;font-family:var(--font-sans)}.assistant-toggle{display:flex;align-items:center;gap:14px;border-radius:999px;background:var(--c-slate);color:var(--c-slate-ink);padding:14px 18px;font-size:13px;font-weight:700;box-shadow:0 12px 35px #111a1c35;cursor:pointer}.assistant-toggle span{color:var(--c-accent)}.assistant-panel{position:absolute;right:0;bottom:calc(100% + 12px);width:min(390px,calc(100vw - 24px));height:min(540px,calc(100dvh - 100px));display:flex;flex-direction:column;border:1px solid var(--c-line);border-radius:18px;background:var(--c-surface-hi);box-shadow:0 22px 65px #111a1c38;overflow:hidden}.assistant-panel[hidden]{display:none}.assistant-panel header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:19px 20px;background:var(--c-slate);color:var(--c-slate-ink)}.assistant-panel header strong{display:block;font-size:15px}.assistant-panel header small{display:block;margin-top:5px;font-size:11px;opacity:.75}.assistant-panel header button{font-size:25px;line-height:1;cursor:pointer}.assistant-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}.assistant-message{max-width:88%;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.6;white-space:pre-wrap}.assistant-reply{align-self:flex-start;background:var(--c-bg);color:var(--c-text)}.assistant-question{align-self:flex-end;background:var(--c-accent);color:var(--c-accent-ink)}.assistant-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 12px}.assistant-suggestions button{border:1px solid var(--c-line-hi);border-radius:99px;padding:7px 10px;font-size:11px;color:var(--c-text);cursor:pointer}.assistant-suggestions button:hover{border-color:var(--c-accent-strong)}.assistant-panel form{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--c-line)}.assistant-panel input{min-width:0;flex:1;border:1px solid var(--c-line-hi);border-radius:9px;background:var(--c-surface);padding:10px 12px;color:var(--c-text);font-size:13px}.assistant-panel form button{width:42px;border-radius:9px;background:var(--c-accent);color:var(--c-accent-ink);font-size:20px;cursor:pointer}.assistant-note{padding:0 16px 14px;font-size:11px;color:var(--c-muted)}.assistant-note a{text-decoration:underline;text-underline-offset:3px}@media(max-width:520px){.assistant-shell{right:12px;bottom:12px}.assistant-toggle{padding:12px 15px}.assistant-panel{height:min(540px,calc(100dvh - 85px))}}
+</style>

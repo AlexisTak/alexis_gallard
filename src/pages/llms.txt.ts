@@ -28,7 +28,7 @@ export async function GET() {
 - Fonction : ${SITE.jobTitle}
 - Expérience : depuis ${careerStartYear}
 - Localisation : ${SITE.city}, ${SITE.region}, France
-- Missions freelance : à étudier selon le besoin, partout en France à distance
+- Missions freelance : à étudier selon le besoin, à distance ou sur site selon le contexte
 - Contact : ${SITE.email}
 - LinkedIn : ${SITE.profiles[0]}
 - GitHub : ${SITE.profiles[1]}

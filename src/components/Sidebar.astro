@@ -119,7 +119,7 @@ const isCurrent = (href: string) =>
 		</ul>
 	</nav>
 
-	<div class="card hidden flex-col gap-3 p-5 lg:mt-auto lg:flex">
+	<div class="card flex flex-col gap-3 p-5 lg:mt-auto">
 		<button
 			type="button"
 			data-copy={SITE.email}
@@ -128,6 +128,14 @@ const isCurrent = (href: string) =>
 			<span class="truncate">{SITE.email}</span>
 			<span class="label shrink-0" data-copy-label>Copier</span>
 		</button>
+
+		<a
+			href="/cv-alexis-gallard.pdf"
+			download="CV-Alexis-Gallard.pdf"
+			class="pill w-full justify-center whitespace-normal border border-line py-3 text-center text-text transition-colors hover:border-accent-strong hover:text-accent-strong"
+		>
+			Télécharger mon CV ↓
+		</a>
 
 		<a
 			href="/contact"

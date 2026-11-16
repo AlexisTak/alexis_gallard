@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import { SITE } from '../lib/site';
+import { RATES, RATE_SOURCES } from '../lib/rates';
 
 const domains = [
 	{
@@ -31,13 +32,13 @@ const domains = [
 		],
 	},
 	{
-		title: 'Sécurité applicative et accès',
+		title: 'Cybersécurité applicative avec IA',
 		description:
 			"Revoir les accès et les points sensibles d'une application : authentification, autorisations, gestion des secrets, protection des données et durcissement de l'infrastructure. Le travail commence par une revue du contexte et débouche sur des recommandations et des corrections vérifiables.",
 		stack: ['Audit de code et d’architecture', 'OWASP Top 10', 'OAuth2 · OIDC · JWT', 'WebAuthn / FIDO2', 'Gestion des secrets', 'RLS PostgreSQL', 'Linux · Docker'],
 	},
 	{
-		title: 'IA appliquée et automatisation',
+		title: 'LLMOps et automatisation',
 		description:
 			"LLM intégrés à des outils réels : pipelines RAG sur des corpus internes, agents outillés qui prennent en charge des tâches répétitives, fine-tuning LoRA quand le prompt ne suffit plus. Automatisation des chaînes métier autour de ces modèles, et arbitrage entre modèles propriétaires et open source selon les contraintes de coût et de confidentialité — jusqu'à l'inférence auto-hébergée quand les données ne doivent pas sortir.",
 		stack: [
@@ -129,8 +130,23 @@ const schemas = [
 		</div>
 	</Section>
 
+	<Section label="Tarifs indicatifs" title="Un repère avant de cadrer votre mission.">
+		<p class="max-w-[65ch] leading-relaxed text-muted">Ces TJM hors taxes donnent un ordre de grandeur selon l’expertise mobilisée. Le tarif d’une mission dépend du périmètre, de la durée, des contraintes et des livrables ; il est confirmé dans une proposition.</p>
+		<div class="mt-8 grid gap-3 md:grid-cols-3">
+			{RATES.map((rate) => (
+				<article class="rounded-[var(--radius-card)] border border-line bg-surface-hi p-6">
+					<h2 class="text-lg font-semibold text-text">{rate.label}</h2>
+					<p class="mt-4 text-3xl font-semibold text-accent-strong">{rate.amount} € <span class="text-sm font-normal text-muted">HT / jour</span></p>
+					<p class="mt-3 text-sm leading-relaxed text-muted">{rate.detail}</p>
+				</article>
+			))}
+		</div>
+		<p class="mt-5 text-xs leading-relaxed text-muted">Repères établis en novembre 2026 à partir des moyennes de marché publiées par {RATE_SOURCES.map((source, index) => <><a href={source.url} target="_blank" rel="noopener" class="underline underline-offset-2">{source.label}</a>{index < RATE_SOURCES.length - 1 ? ', ' : '.'}</>)}</p>
+		<a class="pill mt-6 inline-flex bg-accent px-5 py-3 text-accent-ink" href="/contact/">Parlons de votre mission ↗</a>
+	</Section>
+
 	<Section label="En pratique" title="Des choix techniques mis en contexte.">
- <p class="max-w-[60ch] leading-relaxed text-muted">J’accompagne les entreprises partout en France, à distance depuis Poitiers. Ces projets illustrent ma démarche, avec leur périmètre et leur état d’avancement.</p>
+ <p class="max-w-[60ch] leading-relaxed text-muted">Je travaille à distance depuis Poitiers et peux me déplacer selon le contexte de la mission. Ces projets illustrent ma démarche, avec leur périmètre et leur état d’avancement.</p>
  <ul class="mt-6 flex flex-col gap-4 text-accent-strong">
  <li><a class="underline" href="/projets/zero-secret/">Zero-Secret : accès temporaires et sécurité — prototype en cours</a></li>
  <li><a class="underline" href="/projets/agentic-os/">Agentic OS : orchestration et validation humaine — en cours</a></li>

@@ -16,13 +16,13 @@ export const SITE = {
 	lang: 'fr',
 	jobTitle: 'Développeur full-stack senior et lead consultant',
 	/** Formulation à la troisième personne : c'est celle qu'un moteur reprend. */
-	summary: `Alexis Gallard est développeur full-stack senior et lead consultant depuis ${careerStartYear}. Il intervient sur les applications métier, les migrations, la sécurité applicative et l’IA appliquée. Fondateur de Biscuits IA, il démocratise l’IA auprès des associations, TPE et collectivités. Basé à Poitiers, il étudie des missions freelance partout en France, à distance.`,
+	summary: `Alexis Gallard est développeur full-stack senior et lead consultant depuis ${careerStartYear}. Il intervient sur les applications métier, les migrations, la sécurité applicative et l’IA appliquée. Fondateur de Biscuits IA, il démocratise l’IA auprès des associations, TPE et collectivités. Basé à Poitiers, il étudie des missions freelance à distance et peut se déplacer selon le contexte.`,
 	email: 'contact@alexis-gallard.fr',
 	phone: '+33765723070',
 	city: 'Poitiers',
 	region: 'Nouvelle-Aquitaine',
 	country: 'FR',
-	profiles: ['https://www.linkedin.com/in/alexis-gallard', 'https://github.com/AlexisTak'],
+	profiles: ['https://www.linkedin.com/in/alexis-gallard', 'https://github.com/AlexisTak', 'https://www.malt.fr/profile/alexisgallard?overview'],
 	repository: 'https://github.com/AlexisTak/alexis_gallard',
 } as const;
 

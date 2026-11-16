@@ -16,7 +16,10 @@ const faq = [
  { question: 'Faut-il déjà avoir un cahier des charges ?', answer: 'Non. Un problème concret, un processus qui vous fait perdre du temps ou une idée à valider suffisent pour engager la discussion. Nous précisons ensuite le périmètre, les livrables et les critères qui permettront de décider de la suite.' },
  { question: 'Mes données doivent-elles passer par un service externe ?', answer: 'Cela dépend de la solution retenue. Je peux étudier des modèles ouverts et un hébergement dans votre environnement. Nous comparons confidentialité, qualité, coût et maintenance avant de choisir.' },
  { question: 'Comment se déroule une mission freelance ?', answer: 'Nous définissons le périmètre, les responsabilités et les modalités de collaboration dans une proposition adaptée. Le travail avance par étapes vérifiables, avec des points de suivi, de la documentation et un transfert de connaissances selon les livrables convenus.' },
- { question: 'Travaillez-vous à distance ?', answer: 'Oui. J’accompagne des clients partout en France, à distance. Je suis basé à Poitiers et nous convenons ensemble des modalités et du rythme des échanges.' },
+ { question: 'Travaillez-vous à distance ou sur site ?', answer: 'Je travaille à distance depuis Poitiers et je peux me déplacer selon le contexte de la mission. Nous convenons ensemble du lieu et du rythme des échanges.' },
+ { question: 'Collaborez-vous avec des ESN ou des équipes internes ?', answer: 'J’étudie les missions proposées par des ESN et des clients finaux. Je peux travailler en autonomie ou rejoindre une équipe existante. Nous précisons le rôle, les interlocuteurs et les responsabilités avant le démarrage.' },
+ { question: 'Comment protégez-vous nos données et nos accès ?', answer: 'Nous examinons les données, les accès et les exigences de confidentialité dès le cadrage. Je peux étudier un hébergement dans votre environnement. Les engagements de confidentialité et les modalités techniques sont définis dans la mission.' },
+ { question: 'Quels livrables peut-on attendre ?', answer: 'Selon le périmètre : code testé, documentation, décisions d’architecture et transfert de connaissances. Nous fixons les livrables et leurs critères de validation dans la proposition.' },
 ];
 
 const schemas = [
@@ -32,7 +35,7 @@ const schemas = [
 ];
 
 ---
-<Layout schemas={schemas} title="Alexis Gallard — Développeur full-stack senior, sécurité et IA" description="Développement et migration d’applications métier, sécurité applicative et IA appliquée. Étudions votre mission freelance, partout en France à distance.">
+<Layout schemas={schemas} title="Alexis Gallard — Développeur full-stack senior, sécurité et IA" description="Développement et migration d’applications métier, sécurité applicative et IA appliquée. Missions freelance à distance ou sur site selon le contexte.">
 <div class="redesign">
 <nav class="panel section-nav" aria-label="Sections de l’accueil"><a href="#experience">Expérience</a><a href="#cas">Projets</a><a href="#offres">Missions</a><a href="#methode">Méthode</a><a href="#contact">Votre projet ↗</a></nav>
 <section id="accueil" class="panel section hero">
@@ -102,7 +105,7 @@ const schemas = [
 
 <div class="redesign"><section class="panel section contact" id="contact">
  <div><div class="kicker">Et votre projet ?</div><h2>Parlons de ce que vous voulez rendre plus simple.</h2><p>Un processus à automatiser, une application à créer ou des données à mieux exploiter ? Présentez-moi votre contexte et ce qui vous bloque. Nous verrons ensemble quelle première étape est pertinente.</p><a class="link" href="/contact/">Choisir un moyen de contact ↗</a></div>
- <div class="contact-card"><p class="contact-label">Votre point de départ</p><p>Quelques lignes suffisent : votre activité, le problème à résoudre et votre échéance si vous en avez une.</p><a class="btn primary" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Parlons de mon projet')}&body=${encodeURIComponent('Bonjour Alexis,\n\nMon activité :\nLe problème à résoudre :\nLe résultat attendu :\nMon échéance (si connue) :\n')}`}>Présentez-moi votre projet ↗</a><a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a><button class="copy" data-copy={SITE.email} type="button"><span data-copy-label aria-live="polite">Copier</span> l’adresse</button><div class="preview-note">Missions partout en France · À distance</div></div>
+ <div class="contact-card"><p class="contact-label">Votre point de départ</p><p>Quelques lignes suffisent : votre activité, le problème à résoudre et votre échéance si vous en avez une.</p><a class="btn primary" href={`mailto:${SITE.email}?subject=${encodeURIComponent('Parlons de mon projet')}&body=${encodeURIComponent('Bonjour Alexis,\n\nMon activité :\nLe problème à résoudre :\nLe résultat attendu :\nMon échéance (si connue) :\n')}`}>Présentez-moi votre projet ↗</a><a class="email" href={`mailto:${SITE.email}`}>{SITE.email}</a><button class="copy" data-copy={SITE.email} type="button"><span data-copy-label aria-live="polite">Copier</span> l’adresse</button><div class="preview-note">À distance · Déplacements selon la mission</div></div>
 </section></div>
 <script>
 

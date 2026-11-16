@@ -35,7 +35,7 @@ const pages: Record<string, { title: string; description: string }> = {
 	},
 	contact: {
 		title: 'Contact',
-		description: 'Missions freelance partout en France · À distance',
+		description: 'Missions freelance à distance ou sur site selon le contexte',
 	},
 	'mentions-legales': {
 		title: 'Mentions légales',
