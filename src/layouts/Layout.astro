@@ -106,6 +106,7 @@ const graph = {
 
 		{/* Propriété du site auprès de Google Search Console. */}
 		<meta name="google-site-verification" content={VERIFICATION.google} />
+		{canonicalPath === '/' && <meta name="google-site-verification" content={VERIFICATION.googleWww} />}
 
 		<meta property="og:type" content={ogType} />
 		<meta property="og:title" content={title} />

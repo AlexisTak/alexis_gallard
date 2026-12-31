@@ -36,6 +36,8 @@ export const SITE = {
  */
 export const VERIFICATION = {
 	google: 'K67LhKvGV1shIeLO0zdHvLNREBjS9C7pWFUebnXDYs8',
+	// Propriété Search Console par préfixe https://www.alexis-gallard.fr/
+	googleWww: 'VDAmP7L3I-e4bs2aHrravjHEZTl25mtTRUHPcui95gI',
 } as const;
 
 /**
