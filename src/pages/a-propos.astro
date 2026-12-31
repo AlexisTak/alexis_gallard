@@ -37,40 +37,50 @@ const skillGroups = [
 	},
 ];
 
-const schemas = [
-	{
-		'@type': 'ProfilePage',
-		'@id': `${SITE.url}/a-propos/#profilepage`,
-		mainEntity: { '@id': `${SITE.url}/#person` },
-		about: {
-			'@id': `${SITE.url}/#person`,
-			hasOccupation: jobs.map((job) => ({
-				'@type': 'Occupation',
-				name: job.role,
-				occupationLocation: { '@type': 'Place', name: job.place },
-			})),
-		},
-	},
-];
 ---
 
 <Layout
 	breadcrumbs={[{ name: 'Parcours', path: '/a-propos/' }]}
-	schemas={schemas}
-	title="Parcours — Alexis Gallard"
-	description={`Depuis ${careerStartYear} : le parcours d’Alexis Gallard, Tech Lead IA. Randstad Digital, indépendant, Emmaüs : missions, compétences et CV.`}
+	page={{ '@type': 'ProfilePage', mainEntity: { '@id': `${SITE.url}/#person` } }}
+	ogType="profile"
+	title="Alexis Gallard — Parcours et CV de Tech Lead IA à Poitiers"
+	description={`Alexis Gallard, Tech Lead et Lead Consultant IA chez Randstad Digital, développe des logiciels depuis ${careerStartYear}. Parcours, projets open source et CV.`}
 >
 	<PageHeader
 		eyebrow="Parcours"
-		title={`Depuis ${careerStartYear}, construire, déployer et optimiser.`}
-		lede="Tech Lead et Lead Consultant IA chez Randstad Digital, fondateur de Biscuits IA. Architecture logicielle, IA générative et full stack."
+		title="Alexis Gallard, Tech Lead IA à Poitiers"
+		lede={SITE.summary}
 	/>
 
 	<Section label="À propos" title="De l’architecture à la production.">
- <div class="grid gap-6 md:grid-cols-2">{positioning.about.map(paragraph => <p class="max-w-[60ch] leading-relaxed text-muted">{paragraph}</p>)}</div>
- <a class="pill mt-8 inline-flex bg-accent px-5 py-3 text-accent-ink" href="/contact/">Me contacter ↗</a>
- </Section>
- <Section label="Expérience">
+		<div class="grid gap-6 md:grid-cols-2">
+			{positioning.about.map(paragraph => <p class="max-w-[60ch] leading-relaxed text-muted">{paragraph}</p>)}
+		</div>
+		<div class="mt-8 flex flex-wrap items-center gap-5">
+			<a class="pill bg-accent px-5 py-3 text-accent-ink" href="/contact/">Me contacter ↗</a>
+			<a class="underline underline-offset-4" href={SITE.profiles[0]} rel="me">LinkedIn</a>
+			<a class="underline underline-offset-4" href={SITE.profiles[1]} rel="me">GitHub</a>
+		</div>
+	</Section>
+
+	<Section label="Projets et publications" title="Comment j’évalue les réponses d’une IA">
+		<div class="grid gap-6 leading-relaxed md:grid-cols-2">
+			<p class="max-w-[60ch]">
+				Pour <a class="underline" href="/projets/biscuits-focus/">Biscuits Focus</a>, ma plateforme LLMOps,
+				j’ai comparé des modèles de recherche sur un petit jeu de questions. Pour chaque question,
+				j’ai vérifié si le bon document arrivait en tête des résultats.
+				J’explique comment évaluer la recherche dans ma note sur le <a class="underline" href="/blog/rag-en-production/">RAG en production</a>.
+			</p>
+			<p class="max-w-[60ch]">
+				J’ai développé <a class="underline" href="/projets/anti-pepins/">Anti-Pépins</a> avec
+				<a class="underline" href="/projets/biscuits-ia/">l’association Biscuits IA</a> pour aider à repérer les arnaques.
+				Le moteur applique d’abord des règles locales. Un modèle de langage peut compléter l’analyse.
+				Les tests suivent la précision et le rappel sur des exemples étiquetés.
+			</p>
+		</div>
+	</Section>
+
+	<Section label="Expérience">
 		<ol class="flex flex-col">
 			{jobs.map((job, i) => (
 				<li

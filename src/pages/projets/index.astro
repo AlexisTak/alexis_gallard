@@ -8,34 +8,27 @@ import { SITE } from '../../lib/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 
-const schemas = [
-	{
-		'@type': 'CollectionPage',
-		'@id': `${SITE.url}/projets/#collection`,
-		name: 'Études de cas',
-		mainEntity: {
-			'@type': 'ItemList',
-			numberOfItems: projects.length,
-			itemListElement: projects.map((project, index) => ({
-				'@type': 'ListItem',
-				position: index + 1,
-				url: `${SITE.url}/projets/${project.id}/`,
-				name: project.data.title,
-			})),
-		},
-	},
-];
+const projectList = {
+	'@type': 'ItemList',
+	numberOfItems: projects.length,
+	itemListElement: projects.map((project, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		url: `${SITE.url}/projets/${project.id}/`,
+		name: project.data.title,
+	})),
+};
 ---
 
 <Layout
-	breadcrumbs={[{ name: 'Travail', path: '/projets/' }]}
-	schemas={schemas}
-	title="Travail — Alexis Gallard"
+	breadcrumbs={[{ name: 'Projets', path: '/projets/' }]}
+	page={{ '@type': 'CollectionPage', mainEntity: projectList }}
+	title="Projets IA, LLMOps et sécurité — Alexis Gallard"
 	description="Biscuits Focus, Anti-Pépins, Cekarna, Agentic OS, Zero-Secret : projets en LLMOps, agents IA, sécurité et développement web."
 >
 	<PageHeader
-		eyebrow="Travail"
-		title="Des besoins concrets. Des choix expliqués."
+		eyebrow="Projets"
+		title="Mes projets en IA et ingénierie logicielle."
 		lede="Découvrez le problème de départ, mon rôle et les choix qui font avancer chaque projet. Le statut distingue les réalisations livrées des travaux en cours."
 	/>
 

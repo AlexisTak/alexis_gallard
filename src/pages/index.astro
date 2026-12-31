@@ -3,13 +3,46 @@ import Layout from '../layouts/Layout.astro';
 import Section from '../components/Section.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../lib/site';
-import { careerYears } from '../lib/experience';
+import { careerStartYear, careerYears } from '../lib/experience';
 import { positioning } from '../lib/positioning';
 import ProjectVisual from '../components/ProjectVisual.astro';
 
 const projects = (await getCollection('projects'))
 	.filter((p) => p.data.featured)
 	.sort((a, b) => a.data.order - b.data.order);
+
+const useCases = [
+	{
+		id: 'knowledge',
+		tab: 'Recherche documentaire',
+		label: 'RAG · Bases documentaires',
+		title: 'Comment retrouver la source d’une réponse ?',
+		copy: 'Je découpe les documents en passages, je filtre les résultats selon les droits de la personne et je relie chaque citation au document original. Pour tester la recherche, je pars des questions que pose réellement l’équipe.',
+		outcome: 'pertinence des passages, exactitude des citations et coût par requête.',
+		href: '/blog/rag-en-production/',
+		link: 'Lire ma note sur le RAG en production',
+	},
+	{
+		id: 'agents',
+		tab: 'Automatisation agentique',
+		label: 'Agents IA · Validation humaine',
+		title: 'Quelles décisions laisser à un agent IA ?',
+		copy: 'Dans Agentic OS, je conçois un système où un agent répartit les tâches entre plusieurs spécialistes. Le projet est en développement. Je travaille sur les permissions accordées à chaque agent et les étapes qui nécessitent un accord humain.',
+		outcome: 'réussite des tâches, traçabilité des actions et qualité des validations.',
+		href: '/projets/agentic-os/',
+		link: 'Découvrir le projet Agentic OS',
+	},
+	{
+		id: 'private',
+		tab: 'LLM privé',
+		label: 'LLM · Hébergement sur site',
+		title: 'Comment déployer un modèle sur sa propre infrastructure ?',
+		copy: 'Avec Biscuits Focus, je compare un modèle spécialisé par fine-tuning LoRA à sa version initiale avant de le déployer avec Ollama. Le registre conserve la version retenue et la trace de la décision.',
+		outcome: 'qualité des réponses métier, latence, isolation des données et coût d’exploitation.',
+		href: '/projets/biscuits-focus/',
+		link: 'Voir la plateforme LLMOps Biscuits Focus',
+	},
+];
 
 const faq = [
  { question: 'Quel est votre rôle aujourd’hui ?', answer: 'Je suis Lead Consultant IA et Tech Lead chez Randstad Digital, en mission pour un opérateur télécom. Je pilote une migration de .NET / Blazor vers Angular et Java / Spring Boot, et je contribue à l’architecture d’un CRM interne.' },
@@ -33,7 +66,12 @@ const schemas = [
 ];
 
 ---
-<Layout schemas={schemas} title="Alexis Gallard — Tech Lead IA & Software Engineering" description="Tech Lead IA, 12 ans d’expérience : architecture logicielle, modernisation d’applications, IA générative et full stack. Parcours, projets et CV à télécharger.">
+<Layout
+ schemas={schemas}
+ page={{ mainEntity: { '@id': `${SITE.url}/#person` } }}
+ title="Alexis Gallard — Tech Lead IA et ingénierie logicielle à Poitiers"
+ description={`Tech Lead et Lead Consultant IA chez Randstad Digital, je développe des logiciels depuis ${careerStartYear}. Découvrez mes projets en IA générative, RAG et LLMOps.`}
+>
 <div class="redesign">
 <nav class="panel section-nav" aria-label="Sections de l’accueil"><a href="#experience">Expérience</a><a href="#apports">Apports</a><a href="#cas">Projets</a><a href="#methode">Méthode</a><a href="#contact">Contact ↗</a></nav>
 <section id="accueil" class="panel section hero">
@@ -74,7 +112,32 @@ const schemas = [
  ))}</div>
  <a class="btn secondary project-more" href="/projets/">Voir tous mes projets ↗</a>
 </section>
-<section class="panel section" id="usages"><div class="sec-top"><div><div class="kicker">Applications concrètes</div><h2>Partir du cas d'usage. Choisir la technologie ensuite.</h2></div><p>Trois usages de l’IA générative, et ce que j’évalue pour chacun avant la mise en production.</p></div><div class="usecases"><div class="tabs" role="tablist" aria-label="Exemples de cas d'usage"><button type="button" role="tab" aria-selected="true" data-case="knowledge">Recherche documentaire <span>↗</span></button><button type="button" role="tab" aria-selected="false" data-case="agents">Automatisation agentique <span>↗</span></button><button type="button" role="tab" aria-selected="false" data-case="private">LLM privé <span>↗</span></button></div><div class="scenario" id="scenario" role="tabpanel" tabindex="0" aria-live="polite"><small id="case-label">RAG · Bases documentaires</small><h3 id="case-title">Retrouver la bonne information, avec ses sources.</h3><p id="case-copy">Concevoir un moteur de recherche augmenté pour des équipes métiers : ingestion des documents, contrôle des accès, citations vérifiables et mesures de pertinence sur des questions réelles.</p><div class="outcome" id="case-outcome"><strong>Ce qu'on évalue :</strong> pertinence des réponses, traçabilité des sources, sécurité et coût par requête.</div></div></div></section>
+<section class="panel section" id="usages">
+ <div class="sec-top">
+  <div><div class="kicker">Applications concrètes</div><h2>Trois choix techniques en IA générative</h2></div>
+  <p>Pour chaque cas d’usage, voici ce que je vérifie avant la mise en production.</p>
+ </div>
+ <div class="usecases">
+  <div class="tabs" role="tablist" aria-label="Cas d’usage IA" hidden>
+   {useCases.map(item => (
+    <button type="button" role="tab" id={`tab-${item.id}`} aria-controls={item.id} aria-selected="false">
+     {item.tab} <span aria-hidden="true">↗</span>
+    </button>
+   ))}
+  </div>
+  <div class="scenarios">
+   {useCases.map(item => (
+    <div class="scenario" id={item.id}>
+     <small>{item.label}</small>
+     <h3>{item.title}</h3>
+     <p>{item.copy}</p>
+     <div class="outcome"><strong>Critères d’évaluation</strong> · {item.outcome}</div>
+     <a class="proof-link" href={item.href}>{item.link} ↗</a>
+    </div>
+   ))}
+  </div>
+ </div>
+</section>
 <section class="panel section" id="methode"><div class="sec-top"><div><div class="kicker">Méthode</div><h2>Comment je mène un sujet technique.</h2></div><p>Chaque phase débouche sur un livrable et une décision, pour que l’équipe et le métier gardent la même visibilité.</p></div><div class="method"><article><b>01</b><h3>Diagnostiquer</h3><p>Cas d'usage, données disponibles, risques, contraintes et indicateurs de réussite.</p></article><article><b>02</b><h3>Concevoir</h3><p>Architecture, choix des modèles, stratégie de sécurité et plan de tests.</p></article><article><b>03</b><h3>Valider</h3><p>Prototype, évaluations mesurées, analyse des coûts et limites.</p></article><article><b>04</b><h3>Industrialiser</h3><p>Intégration, supervision, documentation et transfert de compétences.</p></article></div></section>
 <section class="panel section feature" id="apropos">
  <div><div class="kicker">Alexis Gallard</div><h2>La technique au service de ceux qui l’utilisent.</h2><p>{positioning.about[0]}</p><a class="btn primary" href="/a-propos/">Mon parcours et ma façon de travailler ↗</a></div>
@@ -102,23 +165,22 @@ const schemas = [
 </section></div>
 <script>
 
-    const caseData: Record<string, {label: string; title: string; copy: string; outcome: string}>={knowledge:{label:'RAG · Bases documentaires',title:'Retrouver la bonne information, avec ses sources.',copy:'Concevoir un moteur de recherche augmenté pour des équipes métiers : ingestion des documents, contrôle des accès, citations vérifiables et mesures de pertinence sur des questions réelles.',outcome:'pertinence des réponses, traçabilité des sources, sécurité et coût par requête.'},agents:{label:'Agents · Workflows métier',title:'Automatiser les tâches répétitives, sans perdre le contrôle.',copy:'Relier des agents à des outils métiers avec des permissions limitées, des validations humaines sur les actions sensibles et des traces de chaque opération.',outcome:'taux de réussite des tâches, faux positifs, qualité des validations et temps économisé.'},private:{label:'LLM · Hébergement maîtrisé',title:'Exploiter des modèles ouverts dans votre environnement.',copy:'Étudier l’hébergement d’un LLM dans une infrastructure privée ou hybride, selon les exigences de confidentialité, de charge et de maintenance.',outcome:'qualité par cas d’usage, latence, capacité, sécurité et coût total d’exploitation.'}};
-
-const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-case]'));
+const tabList = document.querySelector<HTMLElement>('#usages [role="tablist"]')!;
+const tabs = Array.from(tabList.querySelectorAll('button'));
 function selectTab(button: HTMLButtonElement) {
- const data = caseData[button.dataset.case ?? 'knowledge'];
- tabs.forEach(tab => { tab.setAttribute('aria-selected', String(tab === button)); tab.tabIndex = tab === button ? 0 : -1; });
- for (const [id, value] of Object.entries({'case-label': data.label, 'case-title': data.title, 'case-copy': data.copy})) {
-  const el = document.getElementById(id); if (el) el.textContent = value;
- }
- const outcome = document.getElementById('case-outcome');
- if (outcome) outcome.textContent = 'Ce qu’on évalue : ' + data.outcome;
- document.getElementById('scenario')?.setAttribute('aria-labelledby', button.id);
+ tabs.forEach(tab => {
+  const active = tab === button;
+  tab.setAttribute('aria-selected', String(active));
+  tab.tabIndex = active ? 0 : -1;
+  const panel = document.getElementById(tab.getAttribute('aria-controls')!)!;
+  panel.hidden = !active;
+ });
 }
 tabs.forEach((button, index) => {
- button.id = 'usage-' + button.dataset.case;
- button.setAttribute('aria-controls', 'scenario');
- button.tabIndex = index === 0 ? 0 : -1;
+ const panel = document.getElementById(button.getAttribute('aria-controls')!)!;
+ panel.setAttribute('role', 'tabpanel');
+ panel.setAttribute('aria-labelledby', button.id);
+ panel.tabIndex = 0;
  button.addEventListener('click', () => selectTab(button));
  button.addEventListener('keydown', event => {
   let next = index;
@@ -130,7 +192,8 @@ tabs.forEach((button, index) => {
   event.preventDefault(); tabs[next].focus(); selectTab(tabs[next]);
  });
 });
-if (tabs[0]) selectTab(tabs[0]);
+selectTab(tabs[0]);
+tabList.hidden = false;
 
 </script>
 </Layout>
@@ -567,6 +630,9 @@ if (tabs[0]) selectTab(tabs[0]);
   display:grid;
   grid-template-columns:300px 1fr;
   gap:22px}
+.tabs[hidden]{display:none}
+.tabs[hidden] + .scenarios{grid-column:1 / -1}
+.scenarios{display:grid;gap:16px}
 .tabs{
   display:grid;
   gap:9px;

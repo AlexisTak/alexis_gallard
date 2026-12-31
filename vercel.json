@@ -38,6 +38,12 @@
   ],
   "redirects": [
     {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "alexisgallard.vercel.app" }],
+      "destination": "https://www.alexis-gallard.fr/:path",
+      "permanent": true
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true

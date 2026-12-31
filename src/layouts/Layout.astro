@@ -16,6 +16,11 @@ interface Props {
 	/** Fil d'Ariane, sans l'accueil qui est ajoute automatiquement. */
 	breadcrumbs?: { name: string; path: string }[];
 	/** Schemas propres a la page, fusionnes dans le graphe. */
+	page?: {
+		'@type'?: 'ProfilePage' | 'CollectionPage' | 'ContactPage';
+		mainEntity?: Record<string, unknown>;
+		dateModified?: string;
+	};
 	schemas?: Record<string, unknown>[];
 	noindex?: boolean;
 }
@@ -25,6 +30,7 @@ const {
 	description,
 	ogType = 'website',
 	breadcrumbs = [],
+	page = {},
 	schemas = [],
 	noindex = false,
 } = Astro.props;
@@ -54,10 +60,11 @@ const graph = {
 			description,
 			inLanguage: SITE.lang,
 			isPartOf: { '@id': `${SITE.url}/#website` },
-			about: { '@id': `${SITE.url}/#person` },
+			author: { '@id': personSchema['@id'] },
+			...page,
 			primaryImageOfPage: { '@type': 'ImageObject', url: ogImage.toString(), width: 1200, height: 630 },
 		},
-		breadcrumbSchema(breadcrumbs),
+		...(breadcrumbs.length ? [breadcrumbSchema(breadcrumbs)] : []),
 		...schemas,
 	],
 };

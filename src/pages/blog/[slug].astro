@@ -70,13 +70,14 @@ const schemas = [
 		{ name: 'Écrits', path: '/blog/' },
 		{ name: post.data.title, path: `/blog/${post.id}/` },
 	]}
+	page={{ mainEntity: { '@id': `${url}#post` } }}
 	schemas={schemas}
 	ogType="article"
 	title={`${post.data.title} — Alexis Gallard`}
 	description={post.data.description}
 >
 	<article class="mx-auto max-w-3xl px-6 pb-24 pt-20 md:pt-28">
-		<a href="/blog" class="pill bg-bg text-muted transition-colors hover:text-accent-strong">← Écrits</a>
+		<a href="/blog/" class="pill bg-bg text-muted transition-colors hover:text-accent-strong">← Écrits</a>
 
 		<h1 class="display mt-8 text-[clamp(2rem,5.5vw,3.6rem)] text-text">{post.data.title}</h1>
 		<div class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1">

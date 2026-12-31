@@ -22,8 +22,8 @@ const pages: Record<string, { title: string; description: string }> = {
 		description: 'Leadership technique, IA générative, full stack et sécurité',
 	},
 	'a-propos': {
-		title: 'Parcours',
-		description: "12 ans à construire, déployer, réparer",
+		title: 'Alexis Gallard',
+		description: 'Tech Lead IA à Poitiers · Parcours et CV',
 	},
 	projets: {
 		title: 'Projets',

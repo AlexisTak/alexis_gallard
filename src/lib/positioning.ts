@@ -1,6 +1,6 @@
 /** Texte éditorial partagé entre l'accueil et la page parcours. */
 export const positioning = {
-	subtitle: 'Je suis Alexis Gallard. Je pilote la modernisation d’applications métier et j’intègre l’IA générative au travail des équipes de développement, de l’architecture à la production.',
+	subtitle: 'Je suis Alexis Gallard, Tech Lead et Lead Consultant IA chez Randstad Digital. Je pilote une migration de .NET vers Angular et Java. J’aide les développeurs à utiliser l’IA générative pour analyser et documenter le code existant.',
 	about: [
 		'Je suis Tech Lead et Lead Consultant IA chez Randstad Digital, où j’interviens pour un opérateur télécom. Je pilote la migration d’un environnement .NET / Blazor vers Angular et Java / Spring Boot, et je contribue à l’architecture d’un CRM interne en Next.js / Quarkus.',
 		'Avant cela, j’ai développé des applications métier pendant plus de huit ans chez Emmaüs, puis travaillé comme indépendant : applications web et desktop, LLM open source, RAG, agents et audits de sécurité. J’en garde l’habitude de suivre un sujet de l’architecture jusqu’à l’exploitation.',

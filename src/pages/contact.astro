@@ -20,29 +20,22 @@ const channels = [
 	{
 		label: 'LinkedIn',
 		value: 'linkedin.com/in/alexis-gallard',
-		href: 'https://www.linkedin.com/in/alexis-gallard',
+		href: SITE.profiles[0],
 		external: true,
 	},
 	{
 		label: 'GitHub',
 		value: 'github.com/AlexisTak',
-		href: 'https://github.com/AlexisTak',
+		href: SITE.profiles[1],
 		external: true,
 	},
 ];
 
-const schemas = [
-	{
-		'@type': 'ContactPage',
-		name: 'Contact',
-		mainEntity: { '@id': `${SITE.url}/#person` },
-	},
-];
 ---
 
 <Layout
 	breadcrumbs={[{ name: 'Contact', path: '/contact/' }]}
-	schemas={schemas}
+	page={{ '@type': 'ContactPage', mainEntity: { '@id': `${SITE.url}/#person` } }}
 	title="Contact — Alexis Gallard"
 	description="Contacter Alexis Gallard, Tech Lead IA à Poitiers : email, téléphone, LinkedIn, GitHub et CV à télécharger."
 >

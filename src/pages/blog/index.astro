@@ -18,6 +18,9 @@ const schemas = [
 		author: { '@id': `${SITE.url}/#person` },
 		blogPost: posts.map((post) => ({
 			'@type': 'BlogPosting',
+			'@id': `${SITE.url}/blog/${post.id}/#post`,
+			author: { '@id': `${SITE.url}/#person` },
+			image: `${SITE.url}/og/blog/${post.id}.png`,
 			headline: post.data.title,
 			description: post.data.description,
 			datePublished: post.data.pubDate.toISOString(),
@@ -29,8 +32,9 @@ const schemas = [
 
 <Layout
 	breadcrumbs={[{ name: 'Écrits', path: '/blog/' }]}
+	page={{ '@type': 'CollectionPage', mainEntity: { '@id': `${SITE.url}/blog/#blog` } }}
 	schemas={schemas}
-	title="Écrits — Alexis Gallard"
+	title="Blog d’Alexis Gallard — IA générative et architecture logicielle"
 	description="Notes techniques sur le développement Fullstack et l'IA appliquée : RAG en production, architecture, modèles open source."
 >
 	<PageHeader
@@ -49,7 +53,7 @@ const schemas = [
 			<div class="flex flex-col">
 				{posts.map((post, i) => (
 					<a
-						href={`/blog/${post.id}`}
+						href={`/blog/${post.id}/`}
 						class="group grid gap-3 border-t border-line py-8 transition-colors hover:border-accent md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12"
 						data-reveal
 						data-reveal-delay={i * 70}

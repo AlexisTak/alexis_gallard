@@ -33,14 +33,15 @@ const schemas = [
 		'@type': 'CreativeWork',
 		'@id': `${url}#work`,
 		name: title,
-		alternateName: subtitle,
+		headline: subtitle,
+		mainEntityOfPage: { '@id': `${url}#webpage` },
 		description: summary,
 		url,
 		creator: { '@id': `${SITE.url}/#person` },
 		author: { '@id': `${SITE.url}/#person` },
 		keywords: stack.join(', '),
 		inLanguage: SITE.lang,
-		...(link ? { sameAs: link } : {}),
+		...(link ? { isBasedOn: link } : {}),
 		// Le corps de l'etude de cas, en clair : ce qu'un moteur generatif cite.
 		abstract: [context, challenges, solution, results].join(' '),
 	},
@@ -49,9 +50,10 @@ const schemas = [
 
 <Layout
 	breadcrumbs={[
-		{ name: 'Travail', path: '/projets/' },
+		{ name: 'Projets', path: '/projets/' },
 		{ name: title, path: `/projets/${project.id}/` },
 	]}
+	page={{ mainEntity: { '@id': `${url}#work` } }}
 	schemas={schemas}
 	ogType="article"
 	title={`${title} — Alexis Gallard`}
@@ -59,7 +61,7 @@ const schemas = [
 >
 	<article>
 		<header class="mx-auto max-w-6xl px-6 pb-16 pt-20 md:pb-24 md:pt-28">
-			<a href="/projets" class="pill bg-bg text-muted transition-colors hover:text-accent-strong">← Travail</a>
+			<a href="/projets/" class="pill bg-bg text-muted transition-colors hover:text-accent-strong">← Projets</a>
 
 			<h1 class="display mt-8 max-w-[16ch] text-[clamp(1.9rem,7vw,5rem)] text-text">{title}</h1>
 			<p class="mt-6 max-w-[52ch] text-lg text-muted">{subtitle}</p>
@@ -72,6 +74,8 @@ const schemas = [
 			<ul class="mt-10 flex flex-wrap gap-x-5 gap-y-2">
 				{stack.map((tech: string) => <li class="label">{tech}</li>)}
 			</ul>
+
+			<a href="/a-propos/" rel="author" class="mt-6 block text-sm underline underline-offset-4">Par {SITE.name}</a>
 
 			{link && (
 				<a
@@ -111,7 +115,7 @@ const schemas = [
 			</h2>
 			<p class="mt-5 max-w-[58ch] leading-relaxed text-muted">Je peux détailler les choix d’architecture, les compromis et ce que ce projet m’a appris.</p>
 			<a
-				href="/contact"
+				href="/contact/"
 				class="pill mt-8 inline-flex max-w-full whitespace-normal bg-accent px-5 py-3 text-accent-ink transition-opacity hover:opacity-90"
 				data-reveal
 				data-reveal-delay="80"

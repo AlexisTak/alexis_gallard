@@ -4,22 +4,13 @@ import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import { SITE, LEGAL } from '../lib/site';
 
-const schemas = [
-	{
-		'@type': 'WebPage',
-		name: 'Mentions légales',
-		description: "Éditeur, directeur de la publication et hébergeur du site.",
-		dateModified: LEGAL.updatedAt,
-		about: { '@id': `${SITE.url}/#person` },
-	},
-];
 ---
 
 <Layout
 	breadcrumbs={[{ name: 'Mentions légales', path: '/mentions-legales/' }]}
-	schemas={schemas}
+	page={{ dateModified: LEGAL.updatedAt }}
 	title="Mentions légales — Alexis Gallard"
-	description="Éditeur, directeur de la publication et hébergeur du site alexisgallard.vercel.app."
+	description="Éditeur, directeur de la publication et hébergeur du site www.alexis-gallard.fr."
 >
 	<PageHeader
 		eyebrow="Mentions légales"

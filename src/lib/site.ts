@@ -6,17 +6,17 @@
  * et une contradiction entre balisage et contenu vaut pire que leur absence.
  */
 
-import { careerStartYear } from './experience';
+import { careerStartYear, jobs } from './experience';
+import { origin } from './origin.mjs';
 
 export const SITE = {
 	name: 'Alexis Gallard',
 	shortName: 'Alexis Gallard',
-	url: 'https://alexisgallard.vercel.app',
+	url: origin,
 	locale: 'fr_FR',
 	lang: 'fr',
 	jobTitle: 'Tech Lead IA & Software Engineering',
-	/** Formulation à la troisième personne : c'est celle qu'un moteur reprend. */
-	summary: `Alexis Gallard est Tech Lead et Lead Consultant IA chez Randstad Digital. Il développe des logiciels depuis ${careerStartYear}, de l’architecture à la production, et travaille sur la modernisation d’applications, l’IA générative appliquée à l’ingénierie logicielle et la sécurité applicative. Fondateur de l’association Biscuits IA, il est basé à Poitiers et travaille à distance ou en hybride local.`,
+	summary: `Alexis Gallard est Tech Lead et Lead Consultant IA chez Randstad Digital. Basé à Poitiers, il développe des logiciels depuis ${careerStartYear}. Il pilote la modernisation d’applications métier et intègre l’IA générative aux outils des développeurs. Il a fondé l’association Biscuits IA.`,
 	email: 'contact@alexis-gallard.fr',
 	phone: '+33765723070',
 	city: 'Poitiers',
@@ -32,10 +32,7 @@ export const SITE = {
  * Publics par nature : ils apparaissent dans le HTML servi. Ils prouvent
  * seulement qu'on contrôle le site, ils n'ouvrent aucun accès.
  *
- * La vérification par DNS serait préférable — elle survit à un changement
- * d'hébergeur et couvre les sous-domaines — mais elle est impossible tant que
- * le site vit sous `vercel.app`, dont les enregistrements appartiennent à
- * Vercel. À reprendre par DNS le jour où un nom de domaine propre est en place.
+ * La propriété de domaine alexis-gallard.fr se vérifie séparément par DNS.
  */
 export const VERIFICATION = {
 	google: 'K67LhKvGV1shIeLO0zdHvLNREBjS9C7pWFUebnXDYs8',
@@ -124,7 +121,12 @@ export const personSchema = {
 	name: SITE.name,
 	jobTitle: SITE.jobTitle,
 	description: SITE.summary,
-	url: SITE.url,
+	url: `${SITE.url}/a-propos/`,
+	mainEntityOfPage: { '@id': `${SITE.url}/a-propos/#webpage` },
+	worksFor: jobs.filter(job => job.current).map(job => ({
+		'@type': 'Organization',
+		name: job.place,
+	})),
 	email: `mailto:${SITE.email}`,
 	telephone: SITE.phone,
 	sameAs: [...SITE.profiles],
@@ -144,15 +146,16 @@ export const biscuitsSchema = {
  '@id': `${SITE.url}/#biscuits-ia`,
  name: 'Biscuits IA',
  description: 'Association qui démocratise l’IA auprès des associations, TPE et collectivités.',
- url: `${SITE.url}/projets/biscuits-ia/`,
+ url: 'https://biscuits-ia.com/',
+ subjectOf: { '@id': `${SITE.url}/projets/biscuits-ia/#work` },
  founder: { '@id': `${SITE.url}/#person` },
 };
 
 export const websiteSchema = {
 	'@type': 'WebSite',
 	'@id': `${SITE.url}/#website`,
-	url: SITE.url,
-	name: `${SITE.name} — ${SITE.jobTitle}`,
+	url: `${SITE.url}/`,
+	name: SITE.name,
 	description: SITE.summary,
 	inLanguage: SITE.lang,
 	publisher: { '@id': `${SITE.url}/#person` },

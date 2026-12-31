@@ -40,21 +40,11 @@ const rights = [
 	['Portabilité', 'récupérer les données que vous avez fournies dans un format lisible'],
 ];
 
-const schemas = [
-	{
-		'@type': 'WebPage',
-		name: 'Politique de confidentialité',
-		description:
-			"Traitements de données personnelles opérés par le site, bases légales, durées de conservation et exercice des droits.",
-		dateModified: LEGAL.updatedAt,
-		about: { '@id': `${SITE.url}/#person` },
-	},
-];
 ---
 
 <Layout
 	breadcrumbs={[{ name: 'Confidentialité', path: '/confidentialite/' }]}
-	schemas={schemas}
+	page={{ dateModified: LEGAL.updatedAt }}
 	title="Politique de confidentialité — Alexis Gallard"
 	description="Aucun cookie, aucun traceur, aucune mesure d'audience. Traitements réellement opérés, bases légales, durées de conservation et exercice de vos droits."
 >

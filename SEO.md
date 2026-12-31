@@ -1,36 +1,24 @@
-# SEO et visibilité dans les réponses IA
+# Référencement du portfolio d’Alexis Gallard
 
-## État local — 2 novembre 2026
+## Adresse de référence
 
-Le domaine canonique configuré reste `https://alexisgallard.vercel.app`. L’adresse email en `alexis-gallard.fr` ne suffit pas à établir que ce domaine héberge le portfolio. Aucun changement de domaine ni déploiement n’a été effectué.
+Le domaine public est [www.alexis-gallard.fr](https://www.alexis-gallard.fr/). Le domaine sans www y redirige déjà. Avant correction, le HTML et les sitemaps servis sur le .fr indiquaient l’adresse Vercel. La règle dans `vercel.json` redirige uniquement l’ancien hôte `alexisgallard.vercel.app` vers la même page du domaine public. Les URL de prévisualisation restent indépendantes.
 
-Améliorations intégrées :
+La valeur partagée dans `src/lib/origin.mjs` alimente Astro, les balises canoniques, Open Graph, le graphe JSON-LD, le flux RSS et le résumé `llms.txt`. En cas de migration, adapter aussi la règle Vercel et `public/robots.txt`.
 
-- Titres de l’accueil et des expertises centrés sur le poste visé, Tech Lead IA & Software Engineering, en accord avec le contenu visible et le CV.
-- URL canonique normalisée et utilisée aussi par Open Graph ; paramètres de requête exclus.
-- Image de partage valide pour la 404 et exclusion explicite de cette page du sitemap.
-- Identité Person reliée à l’association Biscuits IA et à son rôle de fondateur, sans inventer une adresse commerciale, une certification ou des avis.
-- Services reliés à des ancres consultables, au prestataire et à la zone d’intervention France.
-- Articles avec auteur visible, lien vers le parcours, image et relation à leur page dans BlogPosting.
-- Liens internes entre articles, prestations, projets et contact.
-- JSON-LD échappé pour éviter qu’un caractère `<` dans le contenu n’interrompe le bloc.
-- Résumé llms.txt conservé comme complément informatif, avec les statuts et les limites des projets. Il ne remplace pas le HTML et ne garantit pas une citation.
+## Profil et sources
 
-## Vérifications
+- L’accueil présente le poste, la ville et la mission actuelle. Les exemples sur le RAG, les agents IA et les modèles sur site sont présents dans le HTML même sans JavaScript.
+- [Parcours et CV](https://www.alexis-gallard.fr/a-propos/) est la page de profil. Son balisage `ProfilePage` désigne la personne `/#person`. Les articles et études de cas citent le même auteur et renvoient à cette page.
+- Les exemples renvoient aux projets, dépôts et articles correspondants. Conserver les limites des évaluations et les statuts des prototypes lors des mises à jour.
+- Lors d’un changement de poste, mettre à jour `src/lib/experience.ts`, les textes de présentation, le résumé de `src/lib/site.ts` et le CV. Vérifier la cohérence avec les profils publics LinkedIn et GitHub.
 
-`npm run verify` lance le contrôle Astro, la compilation, la vérification des liens et `check:seo`.
+## Vérification et suivi
 
-Le contrôle SEO inspecte les pages réellement compilées : présence et unicité des titres, descriptions et canoniques, un H1 par page, langue, concordance Open Graph, existence des images de partage, JSON-LD parsable, champs essentiels des articles et exclusion de la 404 du sitemap. Il ne remplace pas un test distant des statuts HTTP, une validation complète schema.org ou les données terrain de performance.
+1. Lancer `npm run verify`. Le contrôle compare les URL du sitemap au HTML compilé, vérifie les liens internes, l’identité de l’auteur, les titres, le H1, les descriptions, les images de partage et l’exclusion de la 404.
+2. En production, vérifier une page profonde sur chaque domaine, la redirection permanente avec conservation du chemin, la réponse HTTP 404 sur une URL inconnue et la disponibilité de `robots.txt`, du sitemap, des images et du CV.
+3. Dans [Google Search Console](https://search.google.com/search-console), sélectionner la propriété de domaine `alexis-gallard.fr` ou le préfixe exact `https://www.alexis-gallard.fr/`. Vérifier la propriété si nécessaire. Soumettre [sitemap-index.xml](https://www.alexis-gallard.fr/sitemap-index.xml).
+4. Inspecter l’accueil, le parcours et les études de cas Biscuits Focus et Anti-Pépins. Comparer la canonique déclarée à celle retenue par Google après réexploration. Tester aussi le [profil dans le test des résultats enrichis](https://search.google.com/test/rich-results).
+5. Comparer les impressions et les clics des 28 jours suivant la réindexation aux 28 jours précédents. Distinguer les recherches de nom (« Alexis Gallard », avec ou sans « IA ») des recherches métier (« Tech Lead IA Poitiers », « LLMOps », « RAG »). Tenir compte du transfert de trafic depuis l’ancien domaine. Suivre séparément le rapport sur les fonctionnalités d’IA générative s’il est disponible.
 
-## Après publication
-
-1. Vérifier la propriété du domaine public dans Search Console et Bing Webmaster Tools, puis soumettre `/sitemap-index.xml`.
-2. Inspecter l’accueil, les expertises et les trois projets principaux : canonique retenue, indexabilité et absence de blocage par l’hébergeur.
-3. Tester une URL inexistante : elle doit retourner HTTP 404, pas une page d’erreur servie avec un statut 200.
-4. Mesurer les Core Web Vitals avec les données terrain lorsqu’elles sont disponibles ; compléter par des mesures Lighthouse mobile reproductibles.
-5. Suivre impressions, clics, requêtes et demandes qualifiées. Un contrôle technique local ne permet pas d’affirmer une progression de classement.
-6. Enrichir les projets avec preuves et retours réels : démonstrations, mesures contextualisées, témoignages autorisés et limites explicites. Ne pas ajouter de statistiques ou d’avis fictifs.
-
-Les fondamentaux SEO restent applicables aux réponses IA de Google. Aucun balisage spécial ni fichier IA n’est requis pour y apparaître ; l’indexation et la citation ne sont pas garanties.
-
-Sources officielles consultées : [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), [Optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+Une page doit être indexée et autoriser les extraits pour être éligible aux fonctionnalités d’IA de Google. Aucun fichier complémentaire ne garantit une citation. Voir les recommandations de Google sur [la recherche générative](https://developers.google.com/search/docs/appearance/ai-features), [les pages de profil](https://developers.google.com/search/docs/appearance/structured-data/profile-page) et [les URL canoniques](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).

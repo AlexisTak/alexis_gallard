@@ -1,6 +1,6 @@
 # Portfolio — Alexis Gallard
 
-**→ [alexisgallard.vercel.app](https://alexisgallard.vercel.app)**
+**→ [www.alexis-gallard.fr](https://www.alexis-gallard.fr/)**
 
 [![CI](https://github.com/AlexisTak/alexis_gallard/actions/workflows/ci.yml/badge.svg)](https://github.com/AlexisTak/alexis_gallard/actions/workflows/ci.yml)
 
@@ -153,10 +153,8 @@ ce qu'un moteur exploite pour relier page, site et personne.
 
 **`llms.txt`** — généré par `src/pages/llms.txt.ts` d'après les mêmes sources que
 le site, il résume l'identité, les compétences et les projets en Markdown, à la
-troisième personne. C'est le pendant de `robots.txt` pour les moteurs
-génératifs : leur donner la version factuelle plutôt que les laisser extraire
-d'un HTML plein de scripts. Les robots correspondants sont autorisés
-explicitement dans `robots.txt`.
+troisième personne. Ce résumé facultatif complète les pages HTML. Les règles
+d’exploration figurent dans `robots.txt`.
 
 **Flux RSS** — `/rss.xml` pour les articles.
 
@@ -198,6 +196,7 @@ intégration GitHub — aucun workflow de déploiement n'est donc nécessaire.
   URL canoniques comme le sitemap portent le slash. Forcer l'inverse ferait
   rediriger vers une adresse que la balise canonique contredit.
 
-Le domaine de production est déclaré dans `astro.config.mjs` (`site`) — il
-alimente le sitemap et les URL canoniques — et doit être reporté dans
-`public/robots.txt`.
+Le domaine de production est déclaré dans `src/lib/origin.mjs`. Astro et les
+données structurées utilisent cette valeur. En cas de changement, vérifier
+aussi `public/robots.txt` et la redirection de l’ancien domaine dans `vercel.json`.
+Les contrôles et le suivi dans Search Console sont décrits dans [SEO.md](SEO.md).

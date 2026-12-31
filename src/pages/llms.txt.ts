@@ -25,6 +25,7 @@ export async function GET() {
 ## Identité
 
 - Nom : ${SITE.name}
+- Profil et CV : ${SITE.url}/a-propos/
 - Fonction : ${SITE.jobTitle}
 - Expérience : depuis ${careerStartYear}
 - Localisation : ${SITE.city}, ${SITE.region}, France
@@ -70,7 +71,7 @@ ${jobs
 
 - [Accueil](${SITE.url}/) : profil, expérience récente, projets phares, méthode de travail
 - [Expertises](${SITE.url}/expertises/) : domaines d'intervention et technologies
-- [Travail](${SITE.url}/projets/) : études de cas détaillées
+- [Projets](${SITE.url}/projets/) : études de cas détaillées
 - [Parcours](${SITE.url}/a-propos/) : expérience et compétences
 - [Écrits](${SITE.url}/blog/) : notes techniques${posts.length === 0 ? ' (à paraître)' : ''}
 - [Contact](${SITE.url}/contact/) : email, téléphone, LinkedIn, GitHub
