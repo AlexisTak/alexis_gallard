@@ -1,30 +1,28 @@
 ---
 import { SITE } from '../lib/site';
-import { RATES } from '../lib/rates';
 ---
 
 <div class="assistant-shell">
 	<button id="assistant-toggle" class="assistant-toggle" type="button" aria-controls="assistant-panel" aria-expanded="false">Une question ? <span aria-hidden="true">✦</span></button>
 	<section id="assistant-panel" class="assistant-panel" aria-label="Assistant du portfolio" hidden>
-		<header><div><strong>Une question pour Alexis ?</strong><small>Réponses préparées · Aucun message enregistré</small></div><button id="assistant-close" type="button" aria-label="Fermer l’assistant">×</button></header>
+		<header><div><strong>Une question sur Alexis ?</strong><small>Réponses préparées · Aucun message enregistré</small></div><button id="assistant-close" type="button" aria-label="Fermer l’assistant">×</button></header>
 		<div id="assistant-messages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
-			<p class="assistant-message assistant-reply">Bonjour ! Je peux vous renseigner sur les missions, le parcours, les tarifs indicatifs et la façon de contacter Alexis.</p>
+			<p class="assistant-message assistant-reply">Bonjour ! Je peux vous renseigner sur le poste actuel, les compétences, les projets et la façon de contacter Alexis.</p>
 		</div>
 		<div class="assistant-suggestions" aria-label="Questions fréquentes">
-			<button type="button" data-question="Quelles missions réalisez-vous ?">Missions</button>
-			<button type="button" data-question="Quels sont vos tarifs ?">Tarifs</button>
-			<button type="button" data-question="Pouvez-vous vous déplacer ?">Déplacements</button>
-			<button type="button" data-question="Travaillez-vous avec des ESN ?">ESN</button>
-			<button type="button" data-question="Pouvez-vous intégrer notre équipe ?">Équipe</button>
-			<button type="button" data-question="Comment protégez-vous nos données ?">Confidentialité</button>
-			<button type="button" data-question="Quels livrables fournissez-vous ?">Livrables</button>
+			<button type="button" data-question="Quel est son poste actuel ?">Poste actuel</button>
+			<button type="button" data-question="Quelle est son expérience en IA ?">IA</button>
+			<button type="button" data-question="Comment travaille-t-il en équipe ?">Équipe</button>
+			<button type="button" data-question="Quelles technologies utilise-t-il ?">Technologies</button>
+			<button type="button" data-question="Où travaille-t-il ?">Télétravail</button>
+			<button type="button" data-question="Quelle est sa formation ?">Formation</button>
 		</div>
 		<form id="assistant-form"><label class="sr-only" for="assistant-input">Votre question</label><input id="assistant-input" name="question" maxlength="300" autocomplete="off" placeholder="Posez votre question…" required /><button type="submit" aria-label="Envoyer la question">↗</button></form>
-		<p class="assistant-note">Pour un devis ou une disponibilité, <a href="/contact/">écrivez à Alexis</a>.</p>
+		<p class="assistant-note">Pour toute autre question, <a href="/contact/">écrivez à Alexis</a>.</p>
 	</section>
 </div>
 
-<script define:vars={{ email: SITE.email, rates: RATES.map((rate) => `${rate.label} : ${rate.amount} € HT/jour`).join(' ; ') }}>
+<script define:vars={{ email: SITE.email }}>
 	const toggle = document.getElementById('assistant-toggle');
 	const panel = document.getElementById('assistant-panel');
 	const close = document.getElementById('assistant-close');
@@ -34,20 +32,18 @@ import { RATES } from '../lib/rates';
 	const normalize = (value) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 	const answer = (question) => {
 		const q = normalize(question);
-		if (/esn|sous.trait|intermediaire|portage|client final/.test(q)) return 'Alexis étudie les missions proposées par des ESN comme par les clients finaux. Le rôle, les interlocuteurs, le périmètre et les modalités contractuelles sont à préciser ensemble avant de commencer.';
-		if (/equipe|collabor|lead|pair|revue de code|code review|autonom/.test(q)) return 'Alexis peut intervenir en autonomie ou collaborer avec une équipe existante : cadrage technique, développement, revues de code et transmission. Le mode de travail et les responsabilités se définissent avec votre équipe.';
-		if (/confiden|rgpd|donnee|nda|heberg|souverain|propriet|code source/.test(q)) return 'Les contraintes de confidentialité, d’hébergement et d’accès sont abordées dès le cadrage. Alexis peut étudier des modèles ouverts et un hébergement dans votre environnement. Les engagements de confidentialité et la propriété des livrables sont précisés dans le contrat de mission.';
-		if (/livrable|document|transfert|maintenan|mise en production|garanti|support/.test(q)) return 'Selon la mission, les livrables peuvent comprendre du code testé, une documentation, des décisions d’architecture et un transfert à votre équipe. Le périmètre, la maintenance et les critères de validation sont fixés dans la proposition.';
-		if (/tarif|tjm|prix|budget|cout|journee|devis/.test(q)) return `Repères indicatifs selon l’expertise : ${rates}. Le montant final dépend du périmètre, de la durée et des contraintes. Un devis personnalisé se prépare après un échange.`;
-		if (/disponib|quand|delai|commenc|planning|combien de temps|duree/.test(q)) return 'La disponibilité, la durée estimée et la date de démarrage se confirment selon la mission. Décrivez votre besoin, vos contraintes et votre échéance pour obtenir une réponse adaptée.';
-		if (/distance|remote|presentiel|deplac|venir sur place|sur site|poitiers|localis|france/.test(q)) return 'Oui, Alexis peut se déplacer selon le contexte de la mission. Il travaille aussi à distance depuis Poitiers ; le lieu, la fréquence des déplacements et les modalités se définissent ensemble.';
-		if (/secur|cyber|audit|iam|authent|secret|owasp|acces/.test(q)) return 'Alexis intervient en cybersécurité applicative avec IA : revue de code et d’architecture, authentification, autorisations, gestion des secrets et sécurité des systèmes IA. Le périmètre exact se définit avec vous.';
-		if (/\bia\b|intelligence artificielle|llm|rag|agent|mistral|qwen|modele|llmops/.test(q)) return 'Alexis travaille en LLMOps : intégration, déploiement, évaluation et exploitation de LLM, RAG et agents dans des applications métier. Il examine les données, les coûts, la sécurité et les critères de réussite.';
-		if (/migration|legacy|java|angular|quarkus|architecture|fullstack|web|application|developp/.test(q)) return 'Alexis conçoit et fait évoluer des applications métier. Son parcours comprend une migration C#/.NET vers Java 21, Quarkus et Angular, avec contrôle de la parité fonctionnelle et tests.';
-		if (/projet|reference|realisation|cekarna|zero.secret|agentic/.test(q)) return 'Le portfolio présente notamment Cekarna, Zero-Secret et Agentic OS, avec le contexte, le rôle d’Alexis et l’état réel de chaque projet. Retrouvez les fiches dans la page Projets.';
-		if (/experien|parcours|cv|profil|malt|senior/.test(q)) return 'Alexis développe des applications depuis 2014. Son parcours réunit développement full-stack, architecture, sécurité applicative et IA. Le CV est téléchargeable depuis la colonne de navigation.';
-		if (/contact|email|telephone|appeler|joindre|mission|freelance/.test(q)) return `Pour proposer une mission, écrivez à ${email}. Indiquez le contexte, le résultat attendu et votre échéance si vous en avez une.`;
-		return 'Je n’ai pas de réponse fiable à cette question. Alexis pourra vous répondre directement : présentez votre besoin depuis la page Contact.';
+		if (/salaire|remuneration|pretention|tarif|tjm|disponib|preavis|contrat|\bcdi\b/.test(q)) return `Ce point se discute directement avec Alexis : ${email}.`;
+		if (/\bia\b|intelligence artificielle|llm|\brag\b|agent|mistral|qwen|modele|lora/.test(q)) return 'Alexis déploie des LLM open source, construit des RAG et des agents, et pratique le fine-tuning LoRA / QLoRA. En mission, l’IA générative sert à analyser le legacy, assister la migration et documenter.';
+		if (/distance|remote|teletravail|hybride|presentiel|deplac|sur site|poitiers|localis|\bou travaill/.test(q)) return 'Alexis est basé à Poitiers et travaille en télétravail ou en hybride local.';
+		if (/formation|diplome|etude|ecole|autodidacte|anglais|langue/.test(q)) return 'Alexis est autodidacte, en formation continue sur l’architecture logicielle, l’IA / LLMOps et la cybersécurité. Langues : français (langue maternelle) et anglais technique.';
+		if (/equipe|collabor|manage|revue de code|code review|leadership/.test(q)) return 'Alexis mène des revues d’architecture et de code, priorise les sujets techniques, accompagne les développeurs et assure la coordination avec les interlocuteurs métier.';
+		if (/secur|cyber|audit|\biam\b|authent|owasp|zero trust/.test(q)) return 'Alexis travaille sur la sécurité applicative et l’IAM : audits OWASP, OAuth 2.0 / OIDC, FIDO2 / WebAuthn, gestion des secrets, durcissement Linux et conteneurs.';
+		if (/projet|realisation|biscuits|cekarna|zero.secret|agentic|pepins/.test(q)) return 'Le portfolio présente notamment Biscuits Focus (LLMOps), Anti-Pépins (détection d’arnaques) et Cekarna (plateforme emploi), avec un lien vers le code. Les fiches sont dans la page Projets.';
+		if (/poste|actuel|randstad|migration|legacy|mission|crm|telecom/.test(q)) return 'Alexis est Lead Consultant IA et Tech Lead chez Randstad Digital, en mission pour un opérateur télécom : migration de .NET / Blazor vers Angular et Java / Spring Boot, et architecture d’un CRM interne Next.js / Quarkus.';
+		if (/techno|stack|langage|java|angular|spring|quarkus|react|python|rust|docker|kubernetes|developp|fullstack|full stack/.test(q)) return 'Java (Spring Boot, Quarkus), TypeScript (Angular, React, Next.js, NestJS), Python (FastAPI), Go, Rust et PHP / Laravel. En production : Docker, Kubernetes, Helm, Argo CD et CI/CD.';
+		if (/experien|parcours|\bcv\b|profil|senior|emmaus/.test(q)) return 'Alexis développe des logiciels depuis 2014 : Emmaüs, puis indépendant, puis Randstad Digital. Le détail est dans la page Parcours et le CV se télécharge depuis la navigation ou la page Contact.';
+		if (/contact|email|telephone|appeler|joindre|recrut|embauch/.test(q)) return `Écrivez à ${email} ou appelez le 07 65 72 30 70.`;
+		return 'Je n’ai pas de réponse fiable à cette question. Alexis pourra vous répondre directement depuis la page Contact.';
 	};
 	const addMessage = (content, kind) => {
 		const message = document.createElement('p');

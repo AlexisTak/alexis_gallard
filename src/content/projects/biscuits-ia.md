@@ -10,5 +10,5 @@ challenges: "Rendre des modèles open source (Mistral, Qwen) exploitables en pro
 solution: "Mise en place d'une architecture logicielle et d'une infrastructure CI/CD dédiées à l'automatisation autour de modèles IA open source, avec un déploiement local optimisé selon les ressources disponibles, et une coordination technique de l'équipe contributrice."
 results: "Une base technique open source réutilisable, réduisant la dépendance aux LLM propriétaires pour les structures qui l'adoptent, et un projet associatif documenté et maintenable par une équipe distribuée."
 featured: false
-order: 5
+order: 6
 ---

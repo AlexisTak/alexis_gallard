@@ -8,24 +8,32 @@ import { careerStartYear, jobs } from '../lib/experience';
 
 const skillGroups = [
 	{
-		label: 'Développement',
-		items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Vue.js', 'TailwindCSS', 'Node.js', 'NestJS', 'Laravel', 'PHP', 'REST API', 'GraphQL', 'Rust', 'Tauri', 'Applications desktop', 'Go', 'Java 21', 'Spring Boot', 'Quarkus', 'Angular', 'OpenAPI', 'Migration de legacy'],
-	},
-	{
-		label: 'Sécurité applicative',
-		items: ['OAuth2 / OIDC / JWT', 'WebAuthn / FIDO2', 'Gestion des rôles et permissions', 'Gestion des secrets', 'OWASP Top 10', 'Revue de code et de sécurité', 'Durcissement Linux / Docker'],
+		label: 'Leadership et architecture',
+		items: ['Pilotage technique', 'Architecture applicative', 'Modernisation de legacy', 'Revues de code', "Accompagnement d'équipes", 'Priorisation technique'],
 	},
 	{
 		label: 'Intelligence artificielle',
-		items: ['LLM', 'Mistral', 'Qwen', 'Ollama', 'RAG', 'LoRA / fine-tuning', 'Agents IA', 'Orchestration multi-modèles', 'Déploiement local'],
+		items: ['LLM', 'RAG', 'Agents IA', 'Orchestration multi-agents', 'Harnais IA', 'Évaluation', 'LoRA / QLoRA', 'LLMOps / MLOps', 'Ollama', 'GGUF', 'Mistral', 'Qwen', 'IA on-premise'],
 	},
 	{
-		label: 'DevOps / Infrastructure',
-		items: ['Docker', 'Kubernetes', 'Helm', 'ArgoCD', 'Traefik', 'Nginx', 'CI/CD', 'GitHub Actions', 'Azure', 'AWS', 'Cloudflare', 'Linux', 'Terraform', 'Prometheus', 'Grafana'],
+		label: 'Développement',
+		items: ['Java', 'Spring Boot', 'Quarkus', 'TypeScript', 'Angular', 'React', 'Next.js', 'Vue.js', 'Node.js', 'NestJS', 'Python', 'FastAPI', 'Go', 'Rust', 'Tauri', 'PHP', 'Laravel'],
 	},
 	{
-		label: 'Bases de données',
-		items: ['PostgreSQL', 'MySQL / MariaDB', 'MongoDB', 'Redis', 'SQL Server'],
+		label: 'Données et intégration',
+		items: ['PostgreSQL', 'MySQL / MariaDB', 'MongoDB', 'Redis', 'SQL Server', 'REST', 'GraphQL', 'OpenAPI', 'Microservices'],
+	},
+	{
+		label: 'DevOps et cloud',
+		items: ['Docker', 'Kubernetes', 'Helm', 'Argo CD', 'CI/CD', 'GitHub Actions', 'Linux', 'Nginx', 'Traefik', 'Cloudflare', 'AWS', 'Azure', 'Terraform', 'Prometheus', 'Grafana'],
+	},
+	{
+		label: 'Sécurité applicative',
+		items: ['OAuth 2.0', 'OIDC', 'JWT', 'FIDO2 / WebAuthn', 'Zero Trust', 'OWASP', 'PKI', 'TLS / mTLS', 'Gestion des secrets', 'Durcissement Linux / Docker'],
+	},
+	{
+		label: 'Langues',
+		items: ['Français : langue maternelle', 'Anglais : technique (IT, documentation)'],
 	},
 ];
 
@@ -50,17 +58,17 @@ const schemas = [
 	breadcrumbs={[{ name: 'Parcours', path: '/a-propos/' }]}
 	schemas={schemas}
 	title="Parcours — Alexis Gallard"
-	description={`Depuis ${careerStartYear} : développement full-stack, migration applicative, sécurité et IA appliquée. Parcours, compétences et façon de travailler.`}
+	description={`Depuis ${careerStartYear} : le parcours d’Alexis Gallard, Tech Lead IA. Randstad Digital, indépendant, Emmaüs : missions, compétences et CV.`}
 >
 	<PageHeader
 		eyebrow="Parcours"
 		title={`Depuis ${careerStartYear}, construire, déployer et optimiser.`}
-		lede="Développeur full-stack senior, lead consultant et fondateur de Biscuits IA. Je relie l’architecture, la sécurité et la transmission pour vous aider à construire des outils utiles."
+		lede="Tech Lead et Lead Consultant IA chez Randstad Digital, fondateur de Biscuits IA. Architecture logicielle, IA générative et full stack."
 	/>
 
-	<Section label="À propos" title="Construire avec vous. Vous donner les moyens de continuer.">
+	<Section label="À propos" title="De l’architecture à la production.">
  <div class="grid gap-6 md:grid-cols-2">{positioning.about.map(paragraph => <p class="max-w-[60ch] leading-relaxed text-muted">{paragraph}</p>)}</div>
- <a class="pill mt-8 inline-flex bg-accent px-5 py-3 text-accent-ink" href="/contact/">Parlons de votre besoin ↗</a>
+ <a class="pill mt-8 inline-flex bg-accent px-5 py-3 text-accent-ink" href="/contact/">Me contacter ↗</a>
  </Section>
  <Section label="Expérience">
 		<ol class="flex flex-col">

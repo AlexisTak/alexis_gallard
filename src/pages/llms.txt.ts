@@ -28,7 +28,8 @@ export async function GET() {
 - Fonction : ${SITE.jobTitle}
 - Expérience : depuis ${careerStartYear}
 - Localisation : ${SITE.city}, ${SITE.region}, France
-- Missions freelance : à étudier selon le besoin, à distance ou sur site selon le contexte
+- Mode de travail : télétravail ou hybride local
+- Langues : français (langue maternelle), anglais technique
 - Contact : ${SITE.email}
 - LinkedIn : ${SITE.profiles[0]}
 - GitHub : ${SITE.profiles[1]}
@@ -67,7 +68,7 @@ ${jobs
 
 ## Pages
 
-- [Accueil](${SITE.url}/) : proposition de valeur, projets phares, méthode de travail
+- [Accueil](${SITE.url}/) : profil, expérience récente, projets phares, méthode de travail
 - [Expertises](${SITE.url}/expertises/) : domaines d'intervention et technologies
 - [Travail](${SITE.url}/projets/) : études de cas détaillées
 - [Parcours](${SITE.url}/a-propos/) : expérience et compétences

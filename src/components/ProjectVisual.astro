@@ -20,10 +20,25 @@ const { slug } = Astro.props;
 		</ol>
 		<span class="visual-note">Prototype · WebAuthn / FIDO2 · Go / Rust</span>
 	</div>
+) : slug === 'biscuits-focus' ? (
+	<div class="project-visual zero" aria-label="Chaîne Biscuits Focus : données, spécialisation, évaluation et déploiement.">
+		<span class="visual-label">Biscuits Focus / Chaîne LLMOps</span>
+		<p class="visual-title">Spécialiser.<br /><em>Évaluer. Servir.</em></p>
+		<ol class="access-flow">
+			<li><span>01</span>Données</li><li><span>02</span>LoRA</li><li><span>03</span>Évaluation</li><li><span>04</span>Service</li>
+		</ol>
+		<span class="visual-note">On-premise · FastAPI / Next.js · Ollama</span>
+	</div>
 ) : slug === 'cekarna' ? (
 	<figure class="project-visual cekarna">
 		<Image src={cekarnaBanner} alt="Bannière Cekarna avec son logo coloré, son assistant et ses services autour de l’emploi et de la tech." widths={[480, 800, 1200]} sizes="(max-width: 760px) 100vw, 40vw" width={800} format="webp" loading="lazy" />
 	</figure>
+) : slug === 'anti-pepins' ? (
+	<div class="project-visual other" aria-label="Anti-Pépins : vérifier un message suspect avant de cliquer.">
+		<span class="visual-label">Anti-Pépins / Détection d’arnaques</span>
+		<p class="visual-title">Un doute ?<br />Vérifiez avant de cliquer.</p>
+		<span class="visual-note">Règles et LLM · Précision et rappel testés</span>
+	</div>
 ) : (
 	<div class="project-visual other" aria-label="Présentation du projet">
 		<span class="visual-label">Projet web &amp; IA</span>

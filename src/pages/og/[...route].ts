@@ -15,11 +15,11 @@ const posts = await getCollection('blog');
 const pages: Record<string, { title: string; description: string }> = {
 	index: {
 		title: 'Alexis Gallard',
-		description: 'Freelance IA · Full-stack · Sécurité',
+		description: 'Tech Lead IA & Software Engineering',
 	},
 	expertises: {
 		title: 'Expertises',
-		description: 'Applications web et desktop, IA appliquée, infrastructure',
+		description: 'Leadership technique, IA générative, full stack et sécurité',
 	},
 	'a-propos': {
 		title: 'Parcours',
@@ -35,7 +35,7 @@ const pages: Record<string, { title: string; description: string }> = {
 	},
 	contact: {
 		title: 'Contact',
-		description: 'Missions freelance à distance ou sur site selon le contexte',
+		description: 'Email, téléphone, LinkedIn et CV',
 	},
 	'mentions-legales': {
 		title: 'Mentions légales',

@@ -3,90 +3,56 @@ import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Section from '../components/Section.astro';
 import { SITE } from '../lib/site';
-import { RATES, RATE_SOURCES } from '../lib/rates';
 
 const domains = [
 	{
-		title: 'Migration et modernisation applicative',
+		title: 'Leadership et architecture',
 		description:
-			"Faire évoluer une application métier demande de comprendre ses règles, de définir une architecture cible et de vérifier que les usages restent possibles. J'interviens de l'analyse du legacy au développement full-stack, avec contrats d'API, tests de parité et livraisons progressives.",
-		stack: ['Analyse du legacy', 'C#/.NET vers Java 21 / Quarkus', 'Angular', 'OpenAPI', 'SQL Server', 'Flyway', 'Tests de non-régression', 'Docker · CI/CD'],
+			"Moderniser une application demande de comprendre ses règles, de définir une architecture cible et de livrer sans perdre les usages. Je pilote ce travail avec l'équipe : stratégie de migration, revues d'architecture et de code, priorisation et coordination avec le métier.",
+		stack: ['Pilotage technique', 'Architecture applicative', 'Stratégie de migration', '.NET / Blazor vers Angular et Java', 'Revues de code', "Accompagnement d'équipes"],
 	},
 	{
-		title: 'Application web ou desktop',
+		title: 'Intelligence artificielle',
 		description:
-			"Applications et outils métiers de bout en bout, du cadrage à la production. Le découpage se décide au cas par cas : un monolithe modulaire tient très bien tant qu'une seule équipe le fait vivre, des microservices se justifient quand les parties évoluent ou montent en charge séparément. En logiciel installé : Rust, avec Tauri quand l'interface web est un atout, ou une interface native quand il faut de la performance et aucune dépendance au navigateur.",
-		stack: [
-			'TypeScript',
-			'React · Next.js · Vue.js',
-			'Node.js · NestJS',
-			'Laravel · PHP',
-			'Rust · Tauri',
-			'Go · gin · Fiber',
-			'Python · Django · FastAPI',
-			'Microservices',
-			'Monolithe modulaire',
-			'Architecture hexagonale',
-			'PostgreSQL · MySQL · MongoDB · Redis',
-			"Tests unitaires et d'intégration",
-		],
+			"LLM intégrés à des outils réels : RAG sur des corpus internes, agents outillés, fine-tuning LoRA quand le prompt ne suffit plus. J'applique aussi l'IA générative au développement lui-même, de l'analyse du legacy aux workflows agentiques, avec des harnais et des évaluations pour garder le contrôle.",
+		stack: ['LLM · RAG', 'Agents IA', 'Orchestration multi-agents', 'Harnais IA', 'Évaluation', 'LoRA / QLoRA', 'LLMOps / MLOps', 'Ollama · GGUF', 'IA on-premise'],
 	},
 	{
-		title: 'Cybersécurité applicative avec IA',
+		title: 'Développement full stack',
 		description:
-			"Revoir les accès et les points sensibles d'une application : authentification, autorisations, gestion des secrets, protection des données et durcissement de l'infrastructure. Le travail commence par une revue du contexte et débouche sur des recommandations et des corrections vérifiables.",
-		stack: ['Audit de code et d’architecture', 'OWASP Top 10', 'OAuth2 · OIDC · JWT', 'WebAuthn / FIDO2', 'Gestion des secrets', 'RLS PostgreSQL', 'Linux · Docker'],
+			"Applications web et desktop de bout en bout, du cadrage à la production. Le découpage se décide au cas par cas : un monolithe modulaire tient très bien tant qu'une seule équipe le fait vivre, des microservices se justifient quand les parties évoluent ou montent en charge séparément.",
+		stack: ['Java · Spring Boot · Quarkus', 'TypeScript · Angular', 'React · Next.js', 'Node.js · NestJS', 'Python · FastAPI', 'Go', 'Rust · Tauri', 'PHP · Laravel'],
 	},
 	{
-		title: 'LLMOps et automatisation',
+		title: 'Données et intégration',
 		description:
-			"LLM intégrés à des outils réels : pipelines RAG sur des corpus internes, agents outillés qui prennent en charge des tâches répétitives, fine-tuning LoRA quand le prompt ne suffit plus. Automatisation des chaînes métier autour de ces modèles, et arbitrage entre modèles propriétaires et open source selon les contraintes de coût et de confidentialité — jusqu'à l'inférence auto-hébergée quand les données ne doivent pas sortir.",
-		stack: [
-			'Pipelines RAG',
-			'Embeddings et recherche vectorielle',
-			'Fine-tuning LoRA',
-			'Agents et function calling',
-			'Workflows automatisés',
-			'Orchestration multi-modèles',
-			'Quantification et inférence locale',
-			'Évaluation des sorties',
-		],
+			"Modéliser les données, choisir le bon stockage et exposer des contrats d'API explicites, pour que les services évoluent sans se casser entre eux. Les droits d'accès peuvent descendre jusqu'à la base quand la sensibilité des données le justifie.",
+		stack: ['PostgreSQL · MySQL', 'MongoDB', 'Redis', 'REST · OpenAPI', 'GraphQL', 'Microservices', 'RLS PostgreSQL'],
 	},
 	{
-		title: 'Infrastructure et production',
+		title: 'DevOps et cloud',
 		description:
-			"Le versant qui décide si le reste tient : conteneurisation, orchestration, CI/CD, infrastructure décrite en code. Puis le déploiement lui-même, la supervision et les alertes — pour savoir qu'une chose casse avant que l'utilisateur ne le signale.",
-		stack: [
-			'Docker',
-			'Kubernetes / Helm',
-			'ArgoCD',
-			'GitHub Actions',
-			'Nginx / Traefik',
-			'Terraform',
-			'Linux et self-hosting',
-			'AWS · Azure · Cloudflare',
-			'Prometheus / Grafana',
-			'Observabilité et alerting',
-		],
+			"Le versant qui décide si le reste tient : conteneurisation, orchestration, CI/CD et déploiement. Puis la supervision et les alertes, pour savoir qu'une chose casse avant que l'utilisateur ne le signale.",
+		stack: ['Docker', 'Kubernetes · Helm', 'Argo CD', 'GitHub Actions', 'Linux · Nginx', 'Cloudflare · AWS', 'Terraform', 'Prometheus / Grafana'],
+	},
+	{
+		title: 'Sécurité applicative',
+		description:
+			"Traiter la sécurité dès la conception : authentification forte, autorisations, gestion des secrets et durcissement de l'infrastructure. Mes audits débouchent sur des recommandations et des corrections vérifiables.",
+		stack: ['OAuth 2.0 · OIDC · JWT', 'FIDO2 / WebAuthn', 'Zero Trust', 'OWASP', 'PKI · TLS / mTLS', 'Gestion des secrets', 'Durcissement Linux / Docker'],
 	},
 ];
 
 const schemas = [
 	{
 		'@type': 'ItemList',
-		name: "Domaines d'intervention",
+		name: "Domaines d'expertise",
 		itemListElement: domains.map((domain, index) => ({
 			'@type': 'ListItem',
 			position: index + 1,
-			item: {
-				'@type': 'Service',
-				'@id': `${SITE.url}/expertises/#service-${index + 1}`,
-				url: `${SITE.url}/expertises/#service-${index + 1}`,
-				areaServed: { '@type': 'Country', name: 'France' },
-				name: domain.title,
-				description: domain.description,
-				provider: { '@id': `${SITE.url}/#person` },
-			},
+			name: domain.title,
+			description: domain.description,
+			url: `${SITE.url}/expertises/#domaine-${index + 1}`,
 		})),
 	},
 ];
@@ -95,19 +61,19 @@ const schemas = [
 <Layout
 	breadcrumbs={[{ name: 'Expertises', path: '/expertises/' }]}
 	schemas={schemas}
-	title="Missions freelance en développement, sécurité et IA — Alexis Gallard"
-	description="Migration d’applications métier, développement web et desktop, sécurité applicative, IA appliquée et mise en production."
+	title="Expertises Tech Lead, IA et full stack — Alexis Gallard"
+	description="Six domaines : leadership technique et architecture, IA générative et LLMOps, développement full stack, données, DevOps et sécurité applicative."
 >
 	<PageHeader
 		eyebrow="Expertises"
-		title="De votre besoin à un outil exploitable."
-		lede="Moderniser une application, sécuriser ses accès, automatiser un processus ou préparer un déploiement : je relie le développement, l’IA et l’infrastructure selon votre besoin."
+		title="De l’architecture à la production."
+		lede="Je pilote des équipes et des migrations, j’intègre l’IA générative et je développe sur toute la chaîne. Voici les six domaines et les technologies que j’y utilise."
 	/>
 
 	<Section label="Domaines">
 		<div class="grid gap-4">
 			{domains.map((domain, i) => (
-				<article id={`service-${i + 1}`}
+				<article id={`domaine-${i + 1}`}
 					class="grid gap-6 rounded-[var(--radius-card)] border border-line bg-surface-hi p-6 md:grid-cols-[minmax(0,1fr)_16rem] md:gap-10 md:p-8"
 					data-reveal
 					data-reveal-delay={i * 70}
@@ -130,32 +96,18 @@ const schemas = [
 		</div>
 	</Section>
 
-	<Section label="Tarifs indicatifs" title="Un repère avant de cadrer votre mission.">
-		<p class="max-w-[65ch] leading-relaxed text-muted">Ces TJM hors taxes donnent un ordre de grandeur selon l’expertise mobilisée. Le tarif d’une mission dépend du périmètre, de la durée, des contraintes et des livrables ; il est confirmé dans une proposition.</p>
-		<div class="mt-8 grid gap-3 md:grid-cols-3">
-			{RATES.map((rate) => (
-				<article class="rounded-[var(--radius-card)] border border-line bg-surface-hi p-6">
-					<h2 class="text-lg font-semibold text-text">{rate.label}</h2>
-					<p class="mt-4 text-3xl font-semibold text-accent-strong">{rate.amount} € <span class="text-sm font-normal text-muted">HT / jour</span></p>
-					<p class="mt-3 text-sm leading-relaxed text-muted">{rate.detail}</p>
-				</article>
-			))}
-		</div>
-		<p class="mt-5 text-xs leading-relaxed text-muted">Repères établis en novembre 2026 à partir des moyennes de marché publiées par {RATE_SOURCES.map((source, index) => <><a href={source.url} target="_blank" rel="noopener" class="underline underline-offset-2">{source.label}</a>{index < RATE_SOURCES.length - 1 ? ', ' : '.'}</>)}</p>
-		<a class="pill mt-6 inline-flex bg-accent px-5 py-3 text-accent-ink" href="/contact/">Parlons de votre mission ↗</a>
-	</Section>
-
 	<Section label="En pratique" title="Des choix techniques mis en contexte.">
- <p class="max-w-[60ch] leading-relaxed text-muted">Je travaille à distance depuis Poitiers et peux me déplacer selon le contexte de la mission. Ces projets illustrent ma démarche, avec leur périmètre et leur état d’avancement.</p>
+ <p class="max-w-[60ch] leading-relaxed text-muted">Ces projets personnels illustrent ma démarche, avec leur périmètre et leur état d’avancement.</p>
  <ul class="mt-6 flex flex-col gap-4 text-accent-strong">
+ <li><a class="underline" href="/projets/biscuits-focus/">Biscuits Focus : spécialisation et déploiement de modèles sur site</a></li>
  <li><a class="underline" href="/projets/zero-secret/">Zero-Secret : accès temporaires et sécurité — prototype en cours</a></li>
  <li><a class="underline" href="/projets/agentic-os/">Agentic OS : orchestration et validation humaine — en cours</a></li>
  <li><a class="underline" href="/projets/cekarna/">Cekarna : plateforme emploi et recrutement en cours</a></li>
  </ul>
  </Section>
- <Section label="Suite" title="Un besoin à transformer en outil ?" invert>
+ <Section label="Suite" title="Parlons de votre équipe." invert>
 		<p class="max-w-[52ch] leading-relaxed text-slate-ink/80" data-reveal>
-			Présentez-moi votre contexte, votre objectif et vos contraintes. Nous définirons ensemble une mission adaptée à votre entreprise, partout en France.
+			Un poste, un sujet d’architecture ou une question sur mon parcours : écrivez-moi ou appelez-moi directement.
 		</p>
 		<a
 			href="/contact"
@@ -163,7 +115,7 @@ const schemas = [
 			data-reveal
 			data-reveal-delay="160"
 		>
-			Échangeons
+			Me contacter
 		</a>
 	</Section>
 </Layout>

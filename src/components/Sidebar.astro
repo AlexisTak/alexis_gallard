@@ -14,7 +14,7 @@ const navItems = [
 
 const figures = [
 	{ value: String(careerYears), unit: 'ans', note: "d'expérience", dynamic: true },
-	{ value: '3', unit: 'domaines', note: 'web, IA, infra', dynamic: false },
+	{ value: '6', unit: 'domaines', note: "d'expertise", dynamic: false },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -78,13 +78,12 @@ const isCurrent = (href: string) =>
 		</div>
 
 		<p class="hidden text-sm leading-relaxed text-muted lg:block">
-			Développeur full-stack senior et lead consultant. J’interviens sur vos applications métier,
-			vos migrations et vos projets IA, du cadrage à la production.
+			{SITE.jobTitle}. Architecture logicielle, modernisation d’applications et IA générative.
 		</p>
 
 		<p class="pill w-fit max-w-full justify-center whitespace-normal text-center leading-relaxed bg-accent text-accent-ink">
 			<span class="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent-ink"></span>
-			Missions freelance sur demande
+			Poitiers · Télétravail ou hybride
 		</p>
 	</div>
 
@@ -141,7 +140,7 @@ const isCurrent = (href: string) =>
 			href="/contact"
 			class="pill w-full justify-center bg-slate py-3 text-slate-ink transition-opacity hover:opacity-90"
 		>
-			Proposer une mission
+			Me contacter
 		</a>
 	</div>
 </aside>

@@ -1,12 +1,16 @@
 ---
 title: "Anti-Pépins"
-subtitle: "Plateforme IA de lutte contre les arnaques en ligne"
-stack: ["Next.js", "Laravel", "Supabase", "REST API", "IA"]
-summary: "Une API d'analyse qui évalue automatiquement URLs, emails, numéros et messages pour détecter les tentatives d'arnaque, avant qu'un utilisateur ne clique."
-context: "Les arnaques en ligne (phishing, faux support technique, fraude au colis) touchent un public de plus en plus large, souvent démuni face à des messages de plus en plus crédibles. L'objectif : donner à n'importe qui un moyen simple de vérifier un contenu suspect en quelques secondes, sur web comme sur mobile."
-challenges: "Combiner rapidité de réponse et fiabilité de détection sans faire reposer tout le système sur un seul modèle : un moteur de règles trop rigide laisse passer les nouvelles arnaques, un LLM seul est trop lent et coûteux à grande échelle, et les données traitées (numéros, emails, messages) sont sensibles."
-solution: "Architecture frontend/backend découplée (Next.js côté client, Laravel côté API) avec un moteur d'analyse hybride : règles heuristiques pour les cas connus, LLM pour les cas ambigus ou nouveaux formats d'arnaque. Les données utilisateur sont protégées par des politiques RLS (Row Level Security) au niveau base de données plutôt qu'au niveau applicatif, pour une sécurité qui tient même en cas de bug côté code."
-results: "Une plateforme d’analyse accessible sur web et mobile. Les politiques RLS appliquent les contrôles d’accès au niveau de la base de données pour réduire la dépendance aux vérifications du code applicatif."
-featured: false
-order: 4
+subtitle: "Vérifier un message ou un lien avant de cliquer"
+status: "Projet associatif"
+role: "Conception et développement · association Biscuits IA"
+stack: ["Next.js", "React", "TypeScript", "Zod", "Jest", "LLM cloud (optionnel)"]
+summary: "Analyser un lien, un email, un numéro ou un message suspect et évaluer le risque d’arnaque. Des règles de détection d’abord, un modèle de langage en complément."
+context: "Phishing, faux support technique, fraude au colis : les arnaques visent un public large, face à des messages de plus en plus crédibles. L’objectif est de permettre à chacun de vérifier un contenu suspect en quelques secondes, sans créer de compte."
+challenges: "Détecter sans tout faire reposer sur un modèle : des règles trop rigides laissent passer les nouvelles arnaques, un LLM seul coûte cher et répond moins vite. Les contenus soumis sont sensibles, il faut donc en conserver le moins possible."
+solution: "Un moteur de règles analyse liens, emails, numéros et textes. L’IA distante est désactivée par défaut et ne s’active qu’avec des plafonds d’appels configurés. L’application ne conserve ni historique ni soumission, et n’a pas besoin de base de données. Un corpus étiqueté mesure la précision et le rappel : les tests échouent si l’un des deux régresse."
+results: "Une application web open source sous licence AGPL-3.0, avec analyse, quiz de sensibilisation et orientation vers les services de signalement."
+link: "https://github.com/AlexisTak/Anti-pepins"
+linkLabel: "Lire le code"
+featured: true
+order: 2
 ---

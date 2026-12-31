@@ -14,15 +14,15 @@ export const SITE = {
 	url: 'https://alexisgallard.vercel.app',
 	locale: 'fr_FR',
 	lang: 'fr',
-	jobTitle: 'Développeur full-stack senior et lead consultant',
+	jobTitle: 'Tech Lead IA & Software Engineering',
 	/** Formulation à la troisième personne : c'est celle qu'un moteur reprend. */
-	summary: `Alexis Gallard est développeur full-stack senior et lead consultant depuis ${careerStartYear}. Il intervient sur les applications métier, les migrations, la sécurité applicative et l’IA appliquée. Fondateur de Biscuits IA, il démocratise l’IA auprès des associations, TPE et collectivités. Basé à Poitiers, il étudie des missions freelance à distance et peut se déplacer selon le contexte.`,
+	summary: `Alexis Gallard est Tech Lead et Lead Consultant IA chez Randstad Digital. Il développe des logiciels depuis ${careerStartYear}, de l’architecture à la production, et travaille sur la modernisation d’applications, l’IA générative appliquée à l’ingénierie logicielle et la sécurité applicative. Fondateur de l’association Biscuits IA, il est basé à Poitiers et travaille à distance ou en hybride local.`,
 	email: 'contact@alexis-gallard.fr',
 	phone: '+33765723070',
 	city: 'Poitiers',
 	region: 'Nouvelle-Aquitaine',
 	country: 'FR',
-	profiles: ['https://www.linkedin.com/in/alexis-gallard', 'https://github.com/AlexisTak', 'https://www.malt.fr/profile/alexisgallard?overview'],
+	profiles: ['https://www.linkedin.com/in/alexis-gallard', 'https://github.com/AlexisTak'],
 	repository: 'https://github.com/AlexisTak/alexis_gallard',
 } as const;
 
@@ -80,8 +80,14 @@ export const stackSentence = STACK.map((tool) => tool.name).reduce(
 );
 
 export const SKILLS = [
-	'Développement Fullstack',
-	'Migration applicative C#/.NET vers Java et Angular',
+	'Pilotage technique',
+	'Architecture logicielle',
+	'Modernisation applicative .NET / Blazor vers Angular et Java',
+	'Revues de code',
+	'IA générative appliquée au développement',
+	'LLMOps / MLOps',
+	'Orchestration multi-agents',
+	'Développement Full Stack',
 	'Sécurité applicative et IAM',
 	'OAuth2 · OIDC · WebAuthn',
 	'TypeScript',
